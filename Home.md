@@ -4,6 +4,7 @@ In order to get the best out of NFT, the documentation is split into the followi
 
 * [[Getting Started]]
 * [[Config File Documentation]]
+* [[Expression Syntax]]
 * [[Plugin Documentation]]
 * [[Operator Documentation]]
 * [[Extending with Plugins]]

@@ -8,7 +8,7 @@ Table of content:
 * [Using Command Parameters](#parameters)
 * [Source Definition](#source)
 * [Target Definition](#target)
-* [Transformation Definition](#transformation)
+* [Source Transformation Definition](#transformation)
 * [Mapping Definition](#mapping)
 * [Include Files](#include)
 * [Lookup Map Definition](#lookup)
@@ -23,7 +23,7 @@ The most basic configuration file looks as follows:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Transformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                xsi:schemaLocation="http://haufe.com ../src/ Config.xsd">
+                xsi:schemaLocation="http://haufe.com Config.xsd">
 
   <Source config="[source config]">[source]</Source>
   <Target config="[target config]">[target]</Target>
@@ -99,6 +99,7 @@ The sources will be read sequentially in the order of appearance in the configur
 
 * The data sources do not have to be of the same type; e.g. you can read from an SQL source first, then from a CSV file.
 * The source fields must match from the data sources! Different sets of field names are not supported. The field names are always read from the *first* data source defined.
+* You cannot both use `<Source>` and `<Sources>` at the top level in the configuration (this will render an error).
 
 ### Defining Sources using Wild Cards
 
@@ -110,18 +111,101 @@ For all data source plugins reading files (i.e. using the `file://` prefix), for
 
 This will find all files matching the `my_table_??.csv` search pattern and create source readers for all of them (in the order they are found by the enumeration algorithm). This may be in alphabetic order.
 
+Wildcards can be used in both cases: Single source and multiple source.
+
 <a name="target"/>
 ## Target Definition
 
+Currently, only a single target can be defined:
+
+```xml
+<Target config="[configuration]">[prefix://][location]</Target>
+```
+
+The logic behind the placeholders are the same as for the [Source tag](#source). What has to be passed in depends on the [[Plugin Configuration]], so see there.
 
 <a name="transformation"/>
-## Transformation Definition
+## Source Transformation Definition
+
+A Source Transformation is defined as follows:
+
+```xml
+<SourceTransform>
+  <Transform config="[configuration]">[prefix://][location]</Transform>
+  <Parameters>
+    <Parameter name="[param name]">[parameter expression]</Parameter>
+    ...
+  </Parameter>
+  <Settings>
+    <Setting name="[setting name]">[setting value]</Setting>
+    ...
+  </Settings>
+</SourceTransform>
+```
+
+The `<Transform>` tag uses the same logic as the [source tag](#source), applied to the available transformers (see [[Plugin Configuration]] for a list of available transformers out of the box). How these values are interpreted is up to the plugin.
+
+Follows a list of parameters which are used for calling the transformation. All parameters are treated as [[Expressions|Expression Syntax]], which are - for each source record - evaluated and passed on to the transformation.
+
+In contrast the the expressions used for the parameters, the `<Setting>` tags are not at all defined in neither usage nor content by the NFT framework. This is up to the Plugin to define which types of settings are supported and which effects they have.
+
+Using a transformation can be a very powerful tool; the [[SAP Transformer]] can for example be used to call an RFC with parameters from the data source, and pass on the result into the following [mapping](#mapping).
 
 <a name="mapping"/>
 ## Mapping Definition
 
+The mapping of the output fields takes place inside the following XML structure:
+
+```xml
+<Mappings>
+  <Mapping>
+    <Fields>
+      <Field name="[field name]" [config="[field config]"]>[field expression]</Field>
+      ...
+    </Fields>
+  </Mapping>
+</Mappings>
+```
+
+This suggests that there may exist multiple mappings for one configuration file. This is currently not true; only one single mapping may currently exist.
+
+The parameters of the field definition are as follows:
+
+* Attribute `name` - `field name`: required attribute which defines the field name in the target. This may currently **not** contain [command line parameters](#parameters).
+* Attribute `config` - `field config`: optional attribute which does not have a pre-defined semantics. The target writer (see [[Plugin Configuration]]) may use this as additional information to achieve certain effects; e.g. the Salesforce Writer uses this to signalize that an external ID is to be used for referencing Lookup types
+* `field expression`: An [[Expression|Expression Syntax]] defining the content of the field in the output target. This can be a [source](#source) field, a [transformation](#transformation) output field, and/or a combination, i.e. an arbitrary expression.
+
+Example:
+```xml
+<Field name="FirstName">$FirstName</Field>
+<Field name="LastName">$LastName</Field>
+<Field name="FullName">Concat(Concat($FirstName, " "), $LastName)</Field>
+```
+
+This simple transformation outputs three fields from two source fields (`$FirstName` and `$LastName`); the first and last names are simply copied from the source using the field operator, the `FullName` uses an expression using the [[Concat Operator]]. 
+
 <a name="include"/>
 ## Include Files
+
+For recurring [lookup maps](#lookup) and [custom operators](#custom), it is useful to create include files. Any valid configuration file (according to the XSD) can be used as an include file:
+
+```xml
+<Includes>
+  <Include>[include config file]</Include>
+  ...
+</Includes>
+```
+
+The following tags are evaluated for include files:
+
+* [Lookup maps](#lookup)
+* [Custom operators](#custom)
+
+Any other tags in the include configuration file are ignored, especially source and target definitions.
+
+### Pro-tip
+
+It is sometimes convenient to create include files for the most usual lookup maps, which sometimes tend to be used repeatedly for transformations.
 
 <a name="lookup"/>
 ## Lookup Maps Definition
@@ -129,5 +213,9 @@ This will find all files matching the `my_table_??.csv` search pattern and creat
 <a name="custom"/>
 ## Custom Operators Definition
 
+See [[Using Custom Operators]].
+
 <a name="filter"/>
 ## Source Filters Definition
+
+See also [[Filter Operators]].

@@ -3,17 +3,21 @@
 This page contains the links to the documentation of the plugins for no-frills-transformation which come "out of the box".
 
 * CSV Plugin
-	* [CSV Reader](CSV_Reader.md)
-	* [CSV Writer](CSV_Writer.md)
+	* [[CSV Reader]]
+	* [[CSV Writer]]
 * Salesforce Plugin
-	* [Salesforce Reader](Salesforce_Reader.md)
-	* [Salesforce Writer](Salesforce_Writer.md)
-	* [Salesforce Configuration File](Salesforce_Configuration.md)
+	* [[Salesforce Reader]]
+	* [[Salesforce Writer]]
+	* [[Salesforce Configuration File]]
 * ADO.NET Plugin
-	* [SQLite Reader](SQLite_Reader.md)
-	* [MySql Reader](MySql_Reader.md)
-	* [Oracle Reader](Oracle_Reader.md)
-	* [SQL Server Reader](SQLServer_Reader.md)
+	* [[SQLite Reader]]
+	* [[MySql Reader]]
+	* [[Oracle Reader]]
+	* [[SQL Server Reader]]
 * XML Plugin
-	* [XML Writer](XML_Writer.md)
+	* [[XML Writer]]
+* SAP Plugin
+	* [[SAP Reader]]
+	* [[SAP Transformer]]
+	* [[SAP Configuration File]]
 
