@@ -42,7 +42,7 @@ The most basic configuration file looks as follows:
 
 NFT reads from one source, writes to one target, using the given field definitions and expressions.
 
-The syntax of the `<Source>` and `<Target>` tags depend on the data source which is to be used, which in turn is depending on the [[Plugin Configuration]], so see there for more information on how to read data from various sources.
+The syntax of the `<Source>` and `<Target>` tags depend on the data source which is to be used, which in turn is depending on the [[Plugin|Plugin Documentation]], so see there for more information on how to read data from various sources.
 
 <a name="parameters"/>
 ## Using Command Line Parameters
@@ -66,10 +66,22 @@ The content of the parameter is replaced into the source URL in this case. The r
 
 There are two different tags that may be used for defining a data source for NFT:
 
-* `<Source>...</Source>`
-* `<Sources><Source>...</Source></Sources>`
+For a single source (pattern), use:
 
-### Definition a single source
+```xml
+<Source>...</Source>
+```
+
+or, for multiple sources (source patterns), use:
+
+```xml
+<Sources>
+  <Source>...</Source>
+  ...
+</Sources>
+```
+
+### Defining a single source
 
 The normal case is that the data source consists of a single `<Source>` tag. The data will be read out of the defined data source:
 
@@ -122,7 +134,7 @@ Currently, only a single target can be defined:
 <Target config="[configuration]">[prefix://][location]</Target>
 ```
 
-The logic behind the placeholders are the same as for the [Source tag](#source). What has to be passed in depends on the [[Plugin Configuration]], so see there.
+The logic behind the placeholders are the same as for the [Source tag](#source). What has to be passed in depends on the [[Plugin Configuration|Plugin Documentation]], so see there.
 
 <a name="transformation"/>
 ## Source Transformation Definition
@@ -143,7 +155,7 @@ A Source Transformation is defined as follows:
 </SourceTransform>
 ```
 
-The `<Transform>` tag uses the same logic as the [source tag](#source), applied to the available transformers (see [[Plugin Configuration]] for a list of available transformers out of the box). How these values are interpreted is up to the plugin.
+The `<Transform>` tag uses the same logic as the [source tag](#source), applied to the available transformers (see [[Plugin Documentation]] for a list of available transformers out of the box). How these values are interpreted is up to the plugin.
 
 Follows a list of parameters which are used for calling the transformation. All parameters are treated as [[Expressions|Expression Syntax]], which are - for each source record - evaluated and passed on to the transformation.
 
