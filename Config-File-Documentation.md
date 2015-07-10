@@ -184,7 +184,7 @@ This suggests that there may exist multiple mappings for one configuration file.
 The parameters of the field definition are as follows:
 
 * Attribute `name` - `field name`: required attribute which defines the field name in the target. This may currently **not** contain [command line parameters](#parameters).
-* Attribute `config` - `field config`: optional attribute which does not have a pre-defined semantics. The target writer (see [[Plugin Configuration]]) may use this as additional information to achieve certain effects; e.g. the Salesforce Writer uses this to signalize that an external ID is to be used for referencing Lookup types
+* Attribute `config` - `field config`: optional attribute which does not have a pre-defined semantics. The target writer (see [[Plugin Documentation]]) may use this as additional information to achieve certain effects; e.g. the Salesforce Writer uses this to signalize that an external ID is to be used for referencing Lookup types
 * `field expression`: An [[Expression|Expression Syntax]] defining the content of the field in the output target. This can be a [source](#source) field, a [transformation](#transformation) output field, and/or a combination, i.e. an arbitrary expression.
 
 Example:
@@ -222,12 +222,112 @@ It is sometimes convenient to create include files for the most usual lookup map
 <a name="lookup"/>
 ## Lookup Maps Definition
 
+A lookup map can be read from an arbitrary [source](#source), which makes this a powerful way of mapping values from one domain to another.
+
+```xml
+<LookupMaps>
+  <LookupMap name="[lookup name]" keyField="[key field]" [noFailOnMiss="<true|false>"]>
+    <Source config="[lookup config]">[prefix://][location]</Source>
+  </LookupMap>
+  ...
+</LookupMaps>
+```
+
+The `lookup name` defines under which name the lookup map can be called; this in effect defines an operator which can be used in any [[expression|Expression Syntax]]. The name must not interfer with any other [[operator|Operator Documentation]] name. See [[Lookup Operator]] for a comprehensive documentation of the lookup operator. The content of the source field `key field` must be unique for the lookup map to work correctly.
+
+The optional attribute `noFailOnMiss` enables configuring what happens if the lookup map does not contain a given key. Pass `true` for the lookup map to return an empty string `""` instead of throwing an exception causing the processing to cancel. Default behaviour is failing when missing (i.e., `false`).
+
+The `<Source>` behaves exactly the same as the normal [data source tag](#source), meaning the `lookup config`, `prefix` and `location` depend on the [[Plugin|Plugin Documentation]] for the data source.
+
+See also: [[Lookup Operator]]
+
 <a name="custom"/>
 ## Custom Operators Definition
 
-See [[Using Custom Operators]].
+A custom operator is defined in one of the following ways:
+
+### Using the `Function` tag
+
+```xml
+<CustomOperators>
+  <CustomOperator name="[operator name]" paramCount="[param count]" returnType="[return type]">
+    <Parameters>
+      <Parameter name="[param name1]" type="[param type1]"/>
+      ...
+    </Parameters>
+    <Function>[custom operator expression]</Function>
+  </CustomOperator>
+</CustomOperators>
+```
+
+The `operator name` gives the name of the custom operator. It may then be used as any other operator in any [[expression|Expression Syntax]]. Please note that the custom operators are evaluated top-down, i.e. if you use custom operators from other operators, they must be defined in the correct order.
+
+The `param count` denotes the number of parameters the custom operator takes. This has to match the parameters defined in the `<Parameters>` tag (see below).
+
+The attribute `returnType` gives the return type of the custom operator. Supported types are: `string`, `bool` and `int`.
+
+The parameters must be defined in name and type using the `<Parameter>` tag. The parameters can then be used inside the custom operator expressions using the [[Parameter Operator]] `%`. Example:
+
+```xml
+<CustomOperator name="MakeEMail" paramCount="2" returnType="string">
+  <Parameters>
+    <Parameter name="firstName" type="string"/>
+    <Parameter name="lastName" type="string"/>
+  </Parameters>
+  <Function>Concat(Concat(Concat(%firstName, "."), %lastName), "@mydomain.com")</Function>
+</CustomOperator>
+```
+
+Inside a field definition, this may then be used as a normal operator, operating e.g. on source data fields:
+
+```xml
+<Field name="EMail">MakeEMail($FirstName, $LastName)</Field>
+```
+
+### Using the `Switch` tag
+
+```xml
+<CustomOperators>
+  <CustomOperator name="[operator name]" paramCount="[param count]" returnType="[return type]">
+    <Parameters>
+      <Parameter name="[param name1]" type="[param type1]"/>
+      ...
+    </Parameters>
+    <Switch>
+      <Case condition="[condition expression1]">[case expression1]</Case>
+      ...
+      <Otherwise>[otherwise expression]</Otherwise>
+  </CustomOperator>
+</CustomOperators>
+```
+
+The parameters `operator name`, `param count`, `return type` and the definition of the operator parameters in `<Parameters>` is exactly the same for this syntax.
+
+The only difference is that the `<Function>` tag is not used, but instead a switch-case syntax.
+
+In order of appearance of the `<Case>` tag, the conditions are evaluated. The `condition expression` (following the normal [[Expression Syntax]] must evaluate to a boolean expression; if the condition returns `true`, the `case expression` is subsequently evaluated and returned by the custom operator.
+
+If none of the `<Case>` conditions are met, the (required) `<Otherwise>` expression is evaluated (again as an [[expression|Expression Syntax]]) and returned.
+
+Please note the existence of the [[Error Operator]] which cancels the processing in case it is called. This operator can be useful for checking for data errors.
+
+See also [[Using Custom Operators]].
 
 <a name="filter"/>
 ## Source Filters Definition
 
-See also [[Filter Operators]].
+Filters on the source data can be defined. If the filter conditions are not met, the source record is not processed, and NFT moves to the next records. Source filters are defined as follows:
+
+```xml
+<FilterMode>[AND|OR]</FilterMode>
+<SourceFilters>
+  <SourceFilter>[filter expression]</SourceFilter>
+  ...
+</SourceFilters>
+```
+
+The `<FilterMode>` takes either `AND` or `OR` as tag text; if set to `AND`, all conditions in the `<SourceFilters>` list must be met. If set to `OR`, one or more conditions must be met. The evaluation of the filters stop as soon as (in the `AND` case) one condition is not met, or (in the `OR` case) the first condition is met. The order of evaluation is as appearing in the configuration file.
+
+The `filter expression` must follow the usual [[Expression Syntax]] and may contain any operator defined (including [lookup maps](#lookup) and [custom operators](#custom)).
+
+There exist special filter operators which may be useful for handling specific situations, like filtering for duplicates ([[FilterDuplicate Operator]]) or just finding keys once ([[FilterOnce Operator]]).
