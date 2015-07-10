@@ -44,6 +44,11 @@ NFT reads from one source, writes to one target, using the given field definitio
 
 The syntax of the `<Source>` and `<Target>` tags depend on the data source which is to be used, which in turn is depending on the [[Plugin|Plugin Documentation]], so see there for more information on how to read data from various sources.
 
+See also:
+
+* [Source Definition](#source)
+* [Field Mapping](#mapping)
+
 <a name="parameters"/>
 ## Using Command Line Parameters
 
