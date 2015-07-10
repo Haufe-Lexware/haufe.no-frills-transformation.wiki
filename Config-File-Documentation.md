@@ -9,6 +9,7 @@ Table of content:
 * [Source Definition](#source)
 * [Target Definition](#target)
 * [Source Transformation Definition](#transformation)
+* [Outputting Source Fields](#sourcefields)
 * [Mapping Definition](#mapping)
 * [Include Files](#include)
 * [Lookup Map Definition](#lookup)
@@ -57,7 +58,7 @@ In almost any tag content or attribute, command line parameters may be used. Com
 ```
 C:\Temp> NoFrillsTransformation.exe my_transform.xml source=this_file.csv
 ```
-
+	
 Inside the configuration file, the parameter can be referenced using the `§parameter§` notation, for the above example `§source§`; an example for a source tag making use of a parameter can look as follows:
 
 ```xml
@@ -167,6 +168,35 @@ Follows a list of parameters which are used for calling the transformation. All 
 In contrast the the expressions used for the parameters, the `<Setting>` tags are not at all defined in neither usage nor content by the NFT framework. This is up to the Plugin to define which types of settings are supported and which effects they have.
 
 Using a transformation can be a very powerful tool; the [[SAP Transformer]] can for example be used to call an RFC with parameters from the data source, and pass on the result into the following [mapping](#mapping).
+
+<a name="sourcefields"/>
+## Outputting Source Fields
+
+For convenience, NFT is able to output a text representation of a plain source-to-target mapping of the source data fields. Use the following tag to do this:
+
+```xml
+<OutputFields [noSizes="<true|false>"]>[true|false]</OutputFields>
+```
+
+The `noSizes` setting defaults to `false`; this means the output field definitions will contain "best guesses" of field lengths. The algorithm samples 100 source records and outputs the largest field length, rounded up to the nearest multiple of 10. It is recommended to switch this feature off.
+
+The `stdout` output of NFT will then output a complete "nop" mapping. Please note that you must still define a dummy mapping in order for the configuration file to validate successfully against the XSD.
+
+You can copy and paste the following configuration file snippet:
+
+```xml
+<OutputFields noSizes="true">true</OutputFields>
+
+<Mappings>
+  <Mapping>
+    <Fields>
+
+    </Fields>
+  </Mapping>
+</Mappings>
+```
+
+Add this and run NFT with valid source and target definitions to receive a sample mapping.
 
 <a name="mapping"/>
 ## Mapping Definition
