@@ -289,6 +289,8 @@ Inside a field definition, this may then be used as a normal operator, operating
 <Field name="EMail">MakeEMail($FirstName, $LastName)</Field>
 ```
 
+**Note**: It is not mandatory to use parameters in a custom operators. The custom operator may have no parameters, and instead just reference data source fields using the [[Field Operator]] `$`. The custom operator is then just referenced using an empty parameter list: `MyOperator()`.
+
 ### Using the `Switch` tag
 
 ```xml
@@ -302,6 +304,7 @@ Inside a field definition, this may then be used as a normal operator, operating
       <Case condition="[condition expression1]">[case expression1]</Case>
       ...
       <Otherwise>[otherwise expression]</Otherwise>
+    </Switch>
   </CustomOperator>
 </CustomOperators>
 ```
