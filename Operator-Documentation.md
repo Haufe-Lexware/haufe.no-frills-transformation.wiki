@@ -4,14 +4,33 @@
 
 | Operator | Description |
 |----------|-------------|
-| Yeah | Lots of em |
+| [[Concat Operator]] | Concatenates two strings. |
+| [[Contains Operator]] | Checks for existance of a substring in a string |
+| [[ContainsIgnoreCase Operator]] | See above. |
+| [[ConvertUmlaut Operator]] | Converts Umlauts as ä, ö, ü to ae, oe, ue. |
+| [[EndsWith Operator]] | Checks whether a string ends with an other string |
+| [[Equals Operator]] | Checks for string equality |
+| [[EqualsIgnoreCase Operator]] | Checks for string equality, ignoring casing |
+| [[Greater Operator]] | Returns true if first parameter is greater than second |
+| [[GreaterEqual Operator]] | Returns true if first parameter is greater or equal to the second |
+| [[IsEmpty Operator]] | Returns true if the input parameter is empty |
+| [[Length Operator]] | Returns the length (as int) of the input string |
+| [[Less Operator]] | Returns true if first parameter is less than second |
+| [[LessEqual Operator]] | Returns true if first parameter is less or equal to the second |
+| [[LowerCase Operator]] | Converts a string to all lower case |
+| [[PadLeft Operator]] | Pads an input string to the left |
+| [[PadRight Operator]] | Pads an input string to the right |
+| [[Replace Operator]] | Replaces a string within an input string with another |
+| [[StartsWith Operator]] | Returns true if the first parameter string starts with the second |
+| [[Trim Operator]] | Trims the input string from blanks and white space |
+| [[UpperCase Operator]] | Converts the input string to all UPPER CASE | 
 
 ## Lookup Operators
 
 | Operator | Description |
 |----------|-------------|
 | [[Lookup Operator]] | The lookup operator. |
-| [[HasKey Operator]] | Returns `true` if the specified lookup contains the given key. |
+| [[HasKey Operator]] | Returns true if the specified lookup contains the given key. |
 
 ## Arithmetic Operators
 
@@ -68,6 +87,7 @@
 
 | Operator | Description |
 |----------|-------------|
+| [[If Operator]] | Evaluates first argument, returns second if true, otherwise third |
 | [[SourceRowNum Operator]] | Returns the source row number. |
 | [[TargetRowNum Operator]] | Returns the target row number. |
 | [[TimeSpanMonths Operator]] | Calculates the number of months between two date strings. |
