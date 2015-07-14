@@ -54,10 +54,10 @@
 |----------|-------------|
 | [[And Operator]] | Boolean "and" operator |
 | [[Equals Operator]] | Checks for equality |
-| [[False Operator]] | Returns boolean `false` |
+| [[False Operator|Boolean-Operator]] | Returns boolean `false` |
 | [[Not Operator]] | Negates a boolean return value |
 | [[Or Operator]] | Boolean "or" operator |
-| [[True Operator]] | Returns boolean `true` |
+| [[True Operator|Boolean-Operator]] | Returns boolean `true` |
 
 ## Filter Operators
 
