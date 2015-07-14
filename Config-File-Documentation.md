@@ -15,6 +15,7 @@ Table of content:
 * [Lookup Map Definition](#lookup)
 * [Custom Operators Definition](#custom)
 * [Source Filter Definition](#filter)
+* [Operator Configuration](#opconfig)
 
 <a name="basic"/>
 ## Basic Configuration
@@ -369,3 +370,24 @@ The `<FilterMode>` takes either `AND` or `OR` as tag text; if set to `AND`, all 
 The `filter expression` must follow the usual [[Expression Syntax]] and may contain any operator defined (including [lookup maps](#lookup) and [custom operators](#custom)).
 
 There exist special filter operators which may be useful for handling specific situations, like filtering for duplicates ([[FilterDuplicate Operator]]) or just finding keys once ([[FilterOnce Operator]]).
+
+<a name="opconfig"/>
+## Operator Configuration
+
+Some operators support configuring (e.g., the [[FileWriteText Operator]]). The format of the configuration depends on the operator, and is treated as any string.
+
+```xml
+<OperatorConfigs>
+  <OperatorConfig name="[operator name]">[config string]</OperatorConfig>
+</OperatorConfigs>
+```
+
+**Example**:
+
+```xml
+<OperatorConfigs>
+  <OperatorConfig name="FileWriteText">iso-8859-1</OperatorConfig>
+</OperatorConfigs>
+```
+
+The string in the `<OperatorConfig>` text is passed to the operator for configuration. What the string actually means is defined by the operator; in this case, the `FileWriteText` operator expects an encoding as configuration string and will use this encoding for writing the text file.

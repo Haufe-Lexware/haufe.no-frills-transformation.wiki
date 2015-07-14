@@ -57,7 +57,7 @@
 | [[False Operator]] | Returns boolean `false` |
 | [[Not Operator]] | Negates a boolean return value |
 | [[Or Operator]] | Boolean "or" operator |
-| [[True Operator]] | Returns boolean `true' |
+| [[True Operator]] | Returns boolean `true` |
 
 ## Filter Operators
 
@@ -74,6 +74,8 @@
 | [[FileExt Operator]] | Returns the extension (suffix) of a file name. |
 | [[FileResolve Operator]] | Tries to resolve file name to an absolute path. |
 | [[FileSize Operator]] | Returns the file size of a file. |
+| [[FileTempName Operator]] | Returns a random file name (without a path), per record and key |
+| [[FileWriteText Operator]] | Writes a string into a file |
 
 ## Validation Operators
 
