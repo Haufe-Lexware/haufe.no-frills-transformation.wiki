@@ -16,6 +16,7 @@ Table of content:
 * [Custom Operators Definition](#custom)
 * [Source Filter Definition](#filter)
 * [Operator Configuration](#opconfig)
+* [Logging Configuration](#logging)
 
 <a name="basic"/>
 ## Basic Configuration
@@ -391,3 +392,49 @@ Some operators support configuring (e.g., the [[FileWriteText Operator]]). The f
 ```
 
 The string in the `<OperatorConfig>` text is passed to the operator for configuration. What the string actually means is defined by the operator; in this case, the `FileWriteText` operator expects an encoding as configuration string and will use this encoding for writing the text file.
+
+<a name="logging"/>
+## Logging Configuration
+
+The syntax for the logging tag is as follows:
+```xml
+<Logger type="[type]" level="[level]">[configuration]</Logger>
+```
+
+The `type` of the logger depends on the available logging plugins (see [[Extending with Plugins]]), but out of the box, NFT comes with `std`, `file` and a `nil` logger. See below for a detailed description.
+
+The `level` has to be one of `info`, `warning` and `error`.
+
+As to the `configuration` of the logger, this depends on the plugin providing the logging functionality. See below for details.
+
+**Note**: The default, if a `<Logger>` is not provided, is equivalent to:
+```xml
+<Logger type="std" level="info"/>
+```
+
+#### Logger type `std`
+
+The logger type `std` simply outputs logging information to the console (stdout). It does not require any configuration; the config string is ignored, if it is present.
+```xml
+<Logger type="std" level="warning" />
+```
+This configuration outputs all errors and warnings to the console.
+
+If no logger is given explicitly, the default is the `std` logger at `info` level (quite verbose logging).
+
+#### Logger type `file`
+
+The logger type `file` outputs the log information to a file. The file name must be specified as the configuration string of the logger component.
+```xml
+<Logger type="file" level="error">C:\Temp\log.txt</Logger>
+```
+This configuration outputs only errors to a log file at `C:\Temp\log.txt`.
+
+#### Logger type `nil`
+
+The `nil` logger type suppresses all kinds of log messages. You still get the exit code of the process
+though.
+```xml
+<Logger type="nil" />
+```
+The log level is not important in this case, as all logs are suppressed anyway. Same applies to the configuration: There is no configuration available.

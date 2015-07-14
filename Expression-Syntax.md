@@ -26,9 +26,12 @@ The expression parser and evaluator will perform a simple type check on input pa
 
 ## Expression Language
 
-The NFT expression language is, except for the [string literals](#strings) and the [integer literals](#ints) a pure **prefix** language, which means that operators on parameters are **always** noted in front of a parameter list.
+The NFT expression language is, except for the [string literals](#strings) and the [integer literals](#ints) a **prefix** language, which means that operators on parameters are **always** noted in front of a parameter list.
 
-There are (currently) no infix operators as `+` or `-`. String concatenations have to be formulated using the [[Concat Operator]], and `int` additions or subtractions using the [[Add|Add Operator]] and [[Subtract Operator]]s.
+The only exceptions for this are the following two:
+
+* The `+` infix operator is shorthand for the `Concat` operator (see [[Concat Operator]])
+* The `=` infix operator is shorthand the the `Equals` operator (see [[Equals Operator]])
 
 The number of parameters of an operator is (currently) a fixed number which is documented in the [[Operator Documentation]]. There are no operators which have a variable number of parameters.
 
@@ -36,8 +39,8 @@ The number of parameters of an operator is (currently) a fixed number which is d
 
 | Use Case | Expression |
 |----------|------------|
-| Concatenating first and last name with a blank in the middle | `Concat(Concat($FirstName, " "), "$LastName)` |
-| Create an email address, if both first name and last name are present | `If(And(Not(IsEmpty($FirstName))), Not(IsEmpty($LastName)))), Concat(Concat(Concat($FirstName, "."), $LastName), "@mydomain.com"), "")` |
+| Concatenating first and last name with a blank in the middle | `Concat(Concat($FirstName, " "), "$LastName)`<br/>Alternatively: `$FirstName + " " + $LastName` |
+| Create an email address, if both first name and last name are present | `If(And(Not(IsEmpty($FirstName))), Not(IsEmpty($LastName)))), $FirstName + "." + $LastName + "@mydomain.com", "")` |
 | Lookup a key in a lookup table, if present | `If(HasKey("MyLookup", $Key), MyLookup($Key, $Value), "<undefined>")` |
 
 <a name="fields" />
@@ -71,7 +74,7 @@ Any string contained within double quotes `""` will be treated as a string liter
 
 ```xml
 <Field name="bogus">"This is a fixed string"</Field>
-<Field name="something">Concat("Return status: ", $status)</Field>
+<Field name="something">"Return status: " + $status</Field>
 ```
 
 As in the example, string literals can be used anywhere a string type is needed, be it as parameter values or return values for strings. In the first example, the field `bogus` is simply mapped to the static string `This is a fixed string`.

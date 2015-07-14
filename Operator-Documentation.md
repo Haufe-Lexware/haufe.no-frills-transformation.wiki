@@ -6,11 +6,11 @@
 |----------|-------------|
 | [[Concat Operator]] | Concatenates two strings. |
 | [[Contains Operator]] | Checks for existance of a substring in a string |
-| [[ContainsIgnoreCase Operator]] | See above. |
+| [[ContainsIgnoreCase Operator|Contains Operator]] | See above. |
 | [[ConvertUmlaut Operator]] | Converts Umlauts as ä, ö, ü to ae, oe, ue. |
 | [[EndsWith Operator]] | Checks whether a string ends with an other string |
 | [[Equals Operator]] | Checks for string equality |
-| [[EqualsIgnoreCase Operator]] | Checks for string equality, ignoring casing |
+| [[EqualsIgnoreCase Operator|Equals Operator]] | Checks for string equality, ignoring casing |
 | [[Greater Operator]] | Returns true if first parameter is greater than second |
 | [[GreaterEqual Operator]] | Returns true if first parameter is greater or equal to the second |
 | [[IsEmpty Operator]] | Returns true if the input parameter is empty |
