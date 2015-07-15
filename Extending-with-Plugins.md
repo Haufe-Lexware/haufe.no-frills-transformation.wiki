@@ -161,8 +161,7 @@ information from the passed `IContext` parameter (e.g. the `TargetRowNow` and `S
 <a name="opconfig"/>
 #### Operator Configuration
 
-NFT offers a way to configure operators. The built in operators do not support any kind of configuration, but it is
-fairly simple to imagine operators which might need configuration. For example operators for encryption or decryption.
+NFT offers a way to configure operators. Most built in operators do not support any kind of configuration, but some do, as the [[Equals Operator]], or the [[FileTextWrite Operator]].
 
 Configuration on operator level can be passed from the configuration XML file, in this way:
 
@@ -171,7 +170,7 @@ Configuration on operator level can be passed from the configuration XML file, i
 <Transformation>
   <!-- left out the rest -->
   <OperatorConfigs>
-    <OperatorConfig name="equals">This is a test.</OperatorConfig>"
+    <OperatorConfig name="equals">ignorecase</OperatorConfig>"
   </OperatorConfigs>
 </Transformation>
 ```
