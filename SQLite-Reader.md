@@ -20,7 +20,7 @@ Pass the connection string directly into the `configuration` of the source tag:
 <Source config="Data Source=c:\\Temp\\mydb.db; Version=3">sqlite://select * from MyTable where wage &gt; 1000</Source>
 ```
 
-Please note the use of double backslashes inside the string and the substitution of the greater (&gt;) operator in the SQL query (needed for XML compliance). 
+Please note the use of double backslashes inside the string and the substitution of the greater (&gt;, `&gt;`) operator in the SQL query (needed for XML compliance). 
 
 [[Parameters|Config File Documentation#parameters]] can be used inside the connection string, if needed.
 
@@ -29,7 +29,7 @@ Please note the use of double backslashes inside the string and the substitution
 In order to read the connection string from a file, use the following syntax (using the `@` character):
 
 ```xml
-<Source config="@sqlite_connection.txt">sqlite://select * from MyTable where wage > 1000</Source>
+<Source config="@sqlite_connection.txt">sqlite://select * from MyTable where wage &gt; 1000</Source>
 ```
 
 Sample content of the `sqlite_connection.txt` file, also using a [[parameter|Config File Documentation#parameters]] (`§env§`):

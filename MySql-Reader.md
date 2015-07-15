@@ -22,14 +22,14 @@ Pass the connection string directly into the `configuration` of the source tag:
 
 [[Parameters|Config File Documentation#parameters]] can be used inside the connection string, if needed.
 
-Please note the use the substitution of the greater (&gt;) operator in the SQL query (needed for XML compliance). 
+Please note the use the substitution of the greater (&gt;, `&gt;`) operator in the SQL query (needed for XML compliance).
 
 ### Using a connection string inside a text file
 
 In order to read the connection string from a file, use the following syntax (using the `@` character):
 
 ```xml
-<Source config="@mysql_connection.txt">mysql://select * from MyTable where wage > 1000</Source>
+<Source config="@mysql_connection.txt">mysql://select * from MyTable where wage &gt; 1000</Source>
 ```
 
 Sample content of the `mysql_connection.txt` file, also using a [[parameter|Config File Documentation#parameters]] (`§env§`):
