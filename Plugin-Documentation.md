@@ -20,4 +20,5 @@ This page contains the links to the documentation of the plugins for no-frills-t
 	* [[SAP Reader]]
 	* [[SAP Transformer]]
 	* [[SAP Configuration File]]
-
+* Inline plugin
+	* [[Inline Reader]]
