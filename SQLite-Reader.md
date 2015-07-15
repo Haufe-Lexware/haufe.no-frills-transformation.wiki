@@ -17,10 +17,10 @@ For the `configuration`, there are two possibilities:
 Pass the connection string directly into the `configuration` of the source tag:
 
 ```xml
-<Source config="Data Source=c:\\Temp\\mydb.db; Version=3">sqlite://select * from MyTable where wage > 1000</Source>
+<Source config="Data Source=c:\\Temp\\mydb.db; Version=3">sqlite://select * from MyTable where wage &gt; 1000</Source>
 ```
 
-Please note the use of double backslashes inside the string.
+Please note the use of double backslashes inside the string and the substitution of the greater (&gt;) operator in the SQL query (needed for XML compliance). 
 
 [[Parameters|Config File Documentation#parameters]] can be used inside the connection string, if needed.
 

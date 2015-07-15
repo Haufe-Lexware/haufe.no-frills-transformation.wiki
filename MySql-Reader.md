@@ -17,10 +17,12 @@ For the `configuration`, there are two possibilities:
 Pass the connection string directly into the `configuration` of the source tag:
 
 ```xml
-<Source config="Server=localhost;Database=myDataBase;Uid=myUsername;Pwd=myPassword;">mysql://select * from MyTable where wage > 1000</Source>
+<Source config="Server=localhost;Database=myDataBase;Uid=myUsername;Pwd=myPassword;">mysql://select * from MyTable where wage &gt; 1000</Source>
 ```
 
 [[Parameters|Config File Documentation#parameters]] can be used inside the connection string, if needed.
+
+Please note the use the substitution of the greater (&gt;) operator in the SQL query (needed for XML compliance). 
 
 ### Using a connection string inside a text file
 
