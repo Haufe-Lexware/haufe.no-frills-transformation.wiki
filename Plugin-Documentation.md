@@ -13,6 +13,7 @@ This page contains the links to the documentation of the plugins for no-frills-t
 	* [[SQLite Reader]]
 	* [[MySql Reader]]
 	* [[Oracle Reader]]
+	* [[Oracle Writer]]
 	* [[SQL Server Reader]]
 * XML Plugin
 	* [[XML Writer]]

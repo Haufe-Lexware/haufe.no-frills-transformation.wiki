@@ -31,15 +31,11 @@ The most basic configuration file looks as follows:
   <Source config="[source config]">[source]</Source>
   <Target config="[target config]">[target]</Target>
 
-  <Mappings>
-    <Mapping>
-      <Fields>
-        <Field name="[field name1]">[field1 expression]</Field>
-        <Field name="[field name2]">[field2 expression]</Field>
-        ...
-      </Fields>
-    </Mapping>
-  </Mappings>
+  <Fields>
+    <Field name="[field name1]">[field1 expression]</Field>
+    <Field name="[field name2]">[field2 expression]</Field>
+    ...
+  </Fields>
 </Transformation>
 ```
 
@@ -68,6 +64,19 @@ Inside the configuration file, the parameter can be referenced using the `§para
 ```
 
 The content of the parameter is replaced into the source URL in this case. The replacement of the parameters takes place very early in the process, so that it's safe to use parameters as part of file references, as in this case.
+
+### Reading Parameters from files
+
+As an alternative, parameter values can be read from (text) files, using the `@` prefix:
+
+```
+C:\Temp> NoFrillsTransformation.exe my_transform.xml basePath=@..\config\Dev\basePathDefinition.txt
+```
+
+NFT will read the content of the file `..\config\Dev\basePathDefinition.txt` and assign it to the parameter `basePath` for further use inside the configuration file.
+
+If the path contains space characters, use the following notation: `param="@C:\My path\file.txt"`, i.e. put the `@` character inside the double quotes.
+
 
 <a name="source"/>
 ## Source Definition
@@ -189,13 +198,7 @@ You can copy and paste the following configuration file snippet:
 ```xml
 <OutputFields noSizes="true">true</OutputFields>
 
-<Mappings>
-  <Mapping>
-    <Fields>
-
-    </Fields>
-  </Mapping>
-</Mappings>
+</Fields />
 ```
 
 Add this and run NFT with valid source and target definitions to receive a sample mapping.
@@ -206,22 +209,16 @@ Add this and run NFT with valid source and target definitions to receive a sampl
 The mapping of the output fields takes place inside the following XML structure:
 
 ```xml
-<Mappings>
-  <Mapping>
-    <Fields>
-      <Field name="[field name]" [config="[field config]"]>[field expression]</Field>
-      ...
-    </Fields>
-  </Mapping>
-</Mappings>
+<Fields>
+  <Field name="[field name]" [config="[field config]"]>[field expression]</Field>
+  ...
+</Fields>
 ```
-
-This suggests that there may exist multiple mappings for one configuration file. This is currently not true; only one single mapping may currently exist.
 
 The parameters of the field definition are as follows:
 
 * Attribute `name` - `field name`: required attribute which defines the field name in the target. This may currently **not** contain [command line parameters](#parameters).
-* Attribute `config` - `field config`: optional attribute which does not have a pre-defined semantics. The target writer (see [[Plugin Documentation]]) may use this as additional information to achieve certain effects; e.g. the Salesforce Writer uses this to signalize that an external ID is to be used for referencing Lookup types
+* Attribute `config` - `field config`: optional attribute which does not have a pre-defined semantics. The target writer (see [[Plugin Documentation]]) may use this as additional information to achieve certain effects; e.g. the [[Salesforce Writer]] uses this to signalize that an external ID is to be used for referencing Lookup types, or the [[Oracle Writer]] uses this to hint the writer of the underlying data base field type.
 * `field expression`: An [[Expression|Expression Syntax]] defining the content of the field in the output target. This can be a [source](#source) field, a [transformation](#transformation) output field, and/or a combination, i.e. an arbitrary expression.
 
 Example:
@@ -231,7 +228,7 @@ Example:
 <Field name="FullName">Concat(Concat($FirstName, " "), $LastName)</Field>
 ```
 
-This simple transformation outputs three fields from two source fields (`$FirstName` and `$LastName`); the first and last names are simply copied from the source using the field operator, the `FullName` uses an expression using the [[Concat Operator]]. 
+This simple transformation outputs three fields from two source fields (`$FirstName` and `$LastName`); the first and last names are simply copied from the source using the field operator, the `FullName` uses an expression using the [[Concat Operator]]. For a full list of out of the box operators, see [[Operator Documentation]].
 
 <a name="include"/>
 ## Include Files
