@@ -7,4 +7,6 @@ Or operator. Returns `true` if one of the parameters return true.
 | Parameter 2 | bool |
 | Return type | bool |
 
+The `Or` operator first evaluates the first parameter. Only if the first parameter evaluates to `false`, the second parameter is evaluated.
+
 **Example**: `Or(Contains($title, "Lord"), Contains($title, "Ring"))`

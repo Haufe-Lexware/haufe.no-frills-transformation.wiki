@@ -18,6 +18,7 @@ The field definitions must in their names match 100% with the field names in the
 
 **Example**:
 ```xml
+<?xml version="1.0" encoding="utf-8"?>
 <Transformation>
   <Source config="delim=';'>file://mytable.csv</Source>
   <Target config="@oracle_config.txt">oracle://MYUSER.MYTABLE</Target>
@@ -79,3 +80,7 @@ Sample content of the `oracle_connection.txt` file, also using a [[parameter|Con
 Data Source=(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=§env§)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=MyOracleSID)));
 User Id=myUsername;Password=myPassword;
 ```
+
+### Sample Connection Strings
+
+See https://www.connectionstrings.com/oracle/

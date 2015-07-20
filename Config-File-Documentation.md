@@ -1,6 +1,4 @@
-# Config File Documentation
-
-The configuration of no-frills-transformation takes place using an XML file. NFT uses an XSD to validate the input; the XSD can be found in the [source control](https://github.com/Haufe-Lexware/haufe.no-frills-transformation/blob/master/src/NoFrillsTransformation/NoFrillsTransformation/Config/Config.xsd); if you have an XML editor which can take advantage of XSD files, it is highly recommended to put the XSD in a location where it can read it, and validate the configuration files upfront.
+The configuration of no-frills-transformation is done using an XML file. NFT uses an XSD to validate the input; the XSD can be found in the [source control](https://github.com/Haufe-Lexware/haufe.no-frills-transformation/blob/master/src/NoFrillsTransformation/NoFrillsTransformation/Config/Config.xsd); if you have an XML editor which can take advantage of XSD files, it is highly recommended to put the XSD in a location where it can read it, and validate the configuration files upfront.
 
 Table of content:
 

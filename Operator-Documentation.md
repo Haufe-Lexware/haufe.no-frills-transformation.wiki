@@ -65,6 +65,7 @@
 |----------|-------------|
 | [[FilterDuplicate Operator]] | Filters for duplicates of values. |
 | [[FilterOnce Operator]] | Filters for all unique values. |
+| [[FilterLog Operator]] | Logs a filter fail to the transformation logger. |
 
 ## File Operators
 
@@ -90,6 +91,8 @@
 | Operator | Description |
 |----------|-------------|
 | [[If Operator]] | Evaluates first argument, returns second if true, otherwise third |
+| [[ReformatDate Operator]] | Reformats a date or date/time string from one format to another. |
 | [[SourceRowNum Operator]] | Returns the source row number. |
 | [[TargetRowNum Operator]] | Returns the target row number. |
-| [[TimeSpanMonths Operator]] | Calculates the number of months between two date strings. |
+| [[TimeSpanMonths Operator]] | Calculates the number of full months between two date strings. |
+| [[TimeSpanDays Operator]] | Calculates the number of full days between two date strings. |
