@@ -16,7 +16,7 @@ The `FilterLog` operator only(?) makes sense in a `<SourceFilter>` tag where it 
 ```xml
 <SourceFilters>
   <SourceFilter>FilterLog(Not(IsEmpty($LastName)), "For record #" + $ID + ", the LastName is empty.")</SourceFilter>
-  <SourceFilter>FilterLog(Not(IsValidEMail($EMail)), "For record #" + $ID + ", the email is invalid.")</SourceFilter>
+  <SourceFilter>FilterLog(IsValidEMail($EMail), "For record #" + $ID + ", the email is invalid.")</SourceFilter>
 </SourceFilter>
 ```
 
