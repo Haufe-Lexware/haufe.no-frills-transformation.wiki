@@ -1,1 +1,1 @@
-[[Home]] - [[Expression Syntax]] - [[Operator Documetation]] - [[Plugin Documentation]] - [[Getting Started]]
+[[Home]] - [[Expression Syntax]] - [[Operator Documentation]] - [[Plugin Documentation]] - [[Getting Started]] - [[How-Tos]]
