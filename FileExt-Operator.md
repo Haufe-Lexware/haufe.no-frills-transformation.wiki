@@ -1,11 +1,11 @@
-Use the ˋFileExtˋ operator to retrieve the extension (suffix) of a file name.
+Use the `FileExt` operator to retrieve the extension (suffix) of a file name.
 
 | What | Type |
 |------|------|
-| Syntax | ˋFileExt(fileName)ˋ |
+| Syntax | `FileExt(fileName)` |
 | fileName | string |
 | Return type | string |
 
-The operator looks for the last dot ˋ.ˋ in the file name and returns what is to the right of it.
+The operator looks for the last dot `.` in the file name and returns what is to the right of it.
 
-**Example**: ˋFileExt("C:\Temp\this_is_a_file.csv")ˋ will return ˋextˋ.
+**Example**: `FileExt("C:\Temp\this_is_a_file.csv")` will return `ext`.
