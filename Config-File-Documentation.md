@@ -352,7 +352,7 @@ The `param count` denotes the number of parameters the custom operator takes. Th
 
 The attribute `returnType` gives the return type of the custom operator. Supported types are: `string`, `bool` and `int`.
 
-The parameters must be defined in name and type using the `<Parameter>` tag. The parameters can then be used inside the custom operator expressions using the [[Parameter Operator]] `%`. Example:
+The parameters must be defined in name and type using the `<Parameter>` tag. The parameters can then be used inside the custom operator expressions using the Parameter Operator `%`. Example:
 
 ```xml
 <CustomOperator name="MakeEMail" paramCount="2" returnType="string">
