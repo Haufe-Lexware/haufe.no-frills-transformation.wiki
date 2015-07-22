@@ -13,9 +13,13 @@ For every different value of `forWhat` which is passed to the `FileTempName` ope
 ```xml
 <Fields>
   <Field name="FileName">FileTempName("text")</FieldName>
-  <Field name="FullFileName">FileWriteText(FileResolve("..\output\temp\" + FileTempName("text")), $TextBody)</Field>
+  <Field name="FullFileName">FileWriteText("..\output\temp\" + FileTempName("text"), $TextBody)</Field>
   ...
 </Fields>
 ```
 
 This code will output the same file name into two fields, one with the full path, one without the path. Additionally, it will write the content of `$TextBody` into that file, as text.
+
+See also:
+* [[FileWriteText Operator]]
+
