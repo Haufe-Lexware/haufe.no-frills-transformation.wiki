@@ -1,5 +1,3 @@
-# Operator Documentation
-
 ## String Operators
 
 | Operator | Description |

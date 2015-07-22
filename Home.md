@@ -1,6 +1,4 @@
-# no-frills-transformation
-
-In order to get the best out of NFT, the documentation is split into the following parts:
+In order to get the best out of no-frills-transformation (NFT), the documentation is split into the following parts:
 
 * [[Getting Started]]
 * [[Config File Documentation]]
@@ -8,4 +6,4 @@ In order to get the best out of NFT, the documentation is split into the followi
 * [[Plugin Documentation]]
 * [[Operator Documentation]]
 * [[Extending with Plugins]]
-* [[How-Tos]]
+* [[Using Custom Operators]]
