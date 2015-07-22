@@ -192,7 +192,8 @@ Copy/paste this into a file called `sfdc_extract.xml`:
   <Target config="delim=';'">file://sfdc_accounts.csv</Target>
 
   <Fields appendSource="true"/>
-</Transformation>```
+</Transformation>
+```
 
 This transformation will extract all Account records from the Salesforce Org/Sandbox and write them into a CSV file.
 
