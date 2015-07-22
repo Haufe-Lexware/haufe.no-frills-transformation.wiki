@@ -23,7 +23,6 @@ Table of content:
 The most basic configuration file looks as follows:
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
 <Transformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                 xsi:schemaLocation="http://haufe.com Config.xsd">
 
@@ -370,7 +369,7 @@ Inside a field definition, this may then be used as a normal operator, operating
 <Field name="EMail">MakeEMail($FirstName, $LastName)</Field>
 ```
 
-**Note**: It is not mandatory to use parameters in a custom operators. The custom operator may have no parameters, and instead just reference data source fields using the [[Field Operator]] `$`. The custom operator is then just referenced using an empty parameter list: `MyOperator()`.
+**Note**: It is not mandatory to use parameters in a custom operators. The custom operator may have no parameters, and instead just reference data source fields using the field operator `$`. The custom operator is then just referenced using an empty parameter list: `MyOperator()`.
 
 ### Using the `Switch` tag
 
