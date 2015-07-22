@@ -1,5 +1,3 @@
-# Getting Started
-
 In order to get started with NFT, this page shows a couple of use cases for which NFT is suitable.
 
 * [Splitting a CSV file into two](#csvsplit)
