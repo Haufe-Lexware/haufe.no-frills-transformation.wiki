@@ -6,6 +6,7 @@ Table of content:
 * [Using Command Parameters](#parameters)
 * [Source Definition](#source)
 * [Target Definition](#target)
+* [FilterTarget Definition](#filtertarget)
 * [Source Transformation Definition](#transformation)
 * [Outputting Source Fields](#sourcefields)
 * [Mapping Definition](#mapping)
@@ -45,6 +46,7 @@ See also:
 
 * [Source Definition](#source)
 * [Field Mapping](#mapping)
+* [[How-Tos]]
 
 <a name="parameters"/>
 ## Using Command Line Parameters
@@ -143,13 +145,28 @@ Wildcards can be used in both cases: Single source and multiple source.
 <a name="target"/>
 ## Target Definition
 
-Currently, only a single target can be defined:
+Currently, only a single target for non-filtered output can be defined:
 
 ```xml
 <Target config="[configuration]">[prefix://][location]</Target>
 ```
 
 The logic behind the placeholders are the same as for the [Source tag](#source). What has to be passed in depends on the [[Plugin Configuration|Plugin Documentation]], so see there.
+
+<a name="filtertarget" />
+## FilterTarget Definition
+
+Records which are [filtered out](#filter) can also be written to a separate target sink:
+
+```xml
+<FilterTarget config="[configuration]">[prefix://][location]</FilterTarget>
+```
+
+The logic behind the placeholders are the same as for the [Source tag](#source). What has to be passed in depends on the [[Plugin Configuration|Plugin Documentation]], so see there.
+
+Records which are filtered out using the [`<SourceFilter>` tag](#filter) are written into this target. The `FilterTarget` may have a different field mapping than the normal `Target`, for logging data quality issues etc.
+
+See also [field mappings](#mapping).
 
 <a name="transformation"/>
 ## Source Transformation Definition
@@ -207,7 +224,7 @@ Add this and run NFT with valid source and target definitions to receive a sampl
 The mapping of the output fields takes place inside the following XML structure:
 
 ```xml
-<Fields>
+<Fields [appendSource="[<true|false>]"]>
   <Field name="[field name]" [config="[field config]"]>[field expression]</Field>
   ...
 </Fields>
@@ -215,18 +232,56 @@ The mapping of the output fields takes place inside the following XML structure:
 
 The parameters of the field definition are as follows:
 
+* Attribute `appendSource`: Specify this in order to use the source fields additionally to the fields you specify here. Other fields will be appended after the source fields in the output target.
 * Attribute `name` - `field name`: required attribute which defines the field name in the target. This may currently **not** contain [command line parameters](#parameters).
 * Attribute `config` - `field config`: optional attribute which does not have a pre-defined semantics. The target writer (see [[Plugin Documentation]]) may use this as additional information to achieve certain effects; e.g. the [[Salesforce Writer]] uses this to signalize that an external ID is to be used for referencing Lookup types, or the [[Oracle Writer]] uses this to hint the writer of the underlying data base field type.
 * `field expression`: An [[Expression|Expression Syntax]] defining the content of the field in the output target. This can be a [source](#source) field, a [transformation](#transformation) output field, and/or a combination, i.e. an arbitrary expression.
 
-Example:
+**Example**:
 ```xml
-<Field name="FirstName">$FirstName</Field>
-<Field name="LastName">$LastName</Field>
-<Field name="FullName">Concat(Concat($FirstName, " "), $LastName)</Field>
+<Fields>
+  <Field name="FirstName">$FirstName</Field>
+  <Field name="LastName">$LastName</Field>
+  <Field name="FullName">Concat(Concat($FirstName, " "), $LastName)</Field>
+</Fields>
 ```
 
 This simple transformation outputs three fields from two source fields (`$FirstName` and `$LastName`); the first and last names are simply copied from the source using the field operator, the `FullName` uses an expression using the [[Concat Operator]]. For a full list of out of the box operators, see [[Operator Documentation]].
+
+**Example**:
+```xml
+<Fields appendSource="true" />
+```
+
+This will produce a 1:1 copy of the input source.
+
+### FilterField mappings
+
+Equivalent to the `<Fields>` tag, there can exist a `<FilterFields>` tag which gives the field mappings for the [`FilterTarget` definition](#filtertarget):
+
+```xml
+<FilterFields [appendSource="[<true|false>]"]>
+  <Field name="[field name]" [config="[field config]"]>[field expression]</Field>
+  ...
+</FilterFields>
+```
+
+The syntax is exactly the same as above, just that these field definitions are used for the filter target.
+
+**Example**: A useful standard filter fields definition is the following:
+
+```xml
+<FilterFields appendSource="true">
+  <Field name="Message">FilterLogLastMessage()</Field>
+</FilterFields>
+```
+
+This outputs the rejected source record with its `FilterLog` message (in case you make use of the `FilterLog` operator). 
+
+See also:
+* [Filter definitions in the Config File](#filter)
+* [[FilterLog Operator]]
+* [[FilterLogLastMessage Operator]]
 
 <a name="include"/>
 ## Include Files

@@ -9,7 +9,7 @@ The `FilterLog` operator can be leveraged to log a message if a filter takes eff
 
 The `filter` needs to be a boolean expression which is used to filter the source record. The evaluated `filter` expression is always passed 1:1 as a return value from the `FilterLog` operation. It does not have any effect on this, its only effect is to log the `message` expression as an `INFO` event to the currently set `<Logger>` instance (see [[Config File Documentation]]). This is done if and only if the `filter` expression evaluates to `false`, i.e. if the filter expression causes the source record to be filtered out.
 
-The `FilterLog` operator only(?) makes sense in a `<SourceFilter>` tag where it can be leveraged to inform of records which are filtered out.
+The `FilterLog` operator only makes sense in a `<SourceFilter>` tag where it can be leveraged to inform of records which are filtered out (if you find further use for it, feel free to tell me).
 
 **Example**:
 

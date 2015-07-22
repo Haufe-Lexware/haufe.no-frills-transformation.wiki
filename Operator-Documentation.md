@@ -66,6 +66,7 @@
 | [[FilterDuplicate Operator]] | Filters for duplicates of values. |
 | [[FilterOnce Operator]] | Filters for all unique values. |
 | [[FilterLog Operator]] | Logs a filter fail to the transformation logger. |
+| [[FilterLogLastMessage Operator]] | Outputs the last filter log message as a string. |
 
 ## File Operators
 

@@ -2,9 +2,9 @@ Checks whether to strings are equal. Comes in two flavors, `Equals` and `EqualsI
 
 | What       | Type |
 | ----------- | -------- |
-| Syntax | `Equals[IgnoreCase](param1, param2)` |
-| Parameter 1 | any |
-| Parameter 2 | any |
+| Syntax | `Equals[IgnoreCase](a, b)` |
+| a | any |
+| b | any |
 | Return type | bool |
 
 **Example**: `Equals($firstName, "Martin")`
