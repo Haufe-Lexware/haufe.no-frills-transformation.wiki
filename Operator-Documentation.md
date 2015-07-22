@@ -89,6 +89,7 @@
 
 | Operator | Description |
 |----------|-------------|
+| [[Error Operator]] | Cancels the transformation process and throw a specific error message |
 | [[If Operator]] | Evaluates first argument, returns second if true, otherwise third |
 | [[ReformatDate Operator]] | Reformats a date or date/time string from one format to another. |
 | [[SourceRowNum Operator]] | Returns the source row number. |

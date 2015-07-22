@@ -36,8 +36,8 @@ Enter custom operators. Using a custom operator's `Switch` tag, we can write thi
     </Parameters>
     <Switch>
       <Case condition='And(HasKey("SetA", %id), HasKey("SetB", %id))'>"AB"</Case>
-      <Case confition='HasKey("SetA", %id)'>"A"</Case>
-      <Case confition='HasKey("SetB", %id)'>"B"</Case>
+      <Case condition='HasKey("SetA", %id)'>"A"</Case>
+      <Case condition='HasKey("SetB", %id)'>"B"</Case>
       <Otherwise>"none"</Otherwise>
     </Switch>
   </CustomOperator>
