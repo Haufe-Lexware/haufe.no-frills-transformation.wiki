@@ -1,3 +1,5 @@
+This page assumes that you have already downloaded and successfully installed NFT. See [[Installation Guide]] for more information.
+
 In order to get started with NFT, this page shows a couple of use cases for which NFT is suitable.
 
 * [Splitting a CSV file into two](#csvsplit)
@@ -6,7 +8,6 @@ In order to get started with NFT, this page shows a couple of use cases for whic
 * [Extracting Data from an SQL Server into a CSV file](#sqlextract)
 
 If you have suggestions for other use cases which could fit onto this page, please feel free to send me a note.
-
 
 <a name="csvsplit" />
 ## Splitting a CSV file into two
