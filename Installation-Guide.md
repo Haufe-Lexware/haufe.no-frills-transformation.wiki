@@ -49,6 +49,7 @@ Please note that SAP, Oracle and SQLite functionality is currently not supported
 
 This may change in the future if some plugins are rewritten using pure C#/.NET code.
 
+## The footnotes...
 <a name="sap"/>
 ### SAP Connectivity
 
