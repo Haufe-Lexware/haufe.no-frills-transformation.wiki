@@ -3,8 +3,8 @@ With the `FileContent` operator, you can read a specific amount of characters fr
 | What       | Type |
 | ----------- | -------- |
 | Syntax | `FileContent(fileName, length)` |
-| fileName | string |
-| length | int |
+| `fileName` | string |
+| `length` | int |
 | Return type | string |
 
 The `fileName` parameter will be resolved using the [[Resolving File Names]] strategy; see also [[FileResolve Operator]]. The `length` parameter gives the (maximum) number of characters to read from the file. If you want to read entire files, pick a large enough number here.

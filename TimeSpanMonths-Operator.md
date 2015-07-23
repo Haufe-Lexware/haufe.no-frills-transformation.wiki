@@ -3,9 +3,9 @@ The `TimeSpanMonths` operator calculates the time span in months between two dat
 | What       | Type |
 | ----------- | -------- |
 | Syntax | `TimeSpanMonths(dateFrom, dateTo, format)` |
-| dateFrom | any |
-| dateTo | any |
-| format | string |
+| `dateFrom` | any |
+| `dateTo` | any |
+| `format` | string |
 | Return type | int |
 
 This operator is kind of stupid. But this is what it does: It tries to parse both `dateFrom` and `dateTo` using the `format` string; then it does the following calculation:

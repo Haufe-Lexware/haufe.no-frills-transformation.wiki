@@ -2,9 +2,9 @@ And operator. Returns `true` if both parameters return true.
 
 | What       | Type |
 | ----------- | -------- |
-| Syntax | `And(param1, param2)` |
-| Parameter 1 | bool |
-| Parameter 2 | bool |
+| Syntax | `And(x, y)` |
+| `x` | bool |
+| `y` | bool |
 | Return type | bool |
 
 The `And` operator first evaluates the first parameter. Only if the first parameter evaluates to `true`, the second parameter is evaluated.

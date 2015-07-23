@@ -2,8 +2,8 @@ Transforms a string into upper case.
 
 | What       | Type |
 | ----------- | -------- |
-| Syntax | `UpperCase(param1)` |
-| Parameter 1 | any |
+| Syntax | `UpperCase(s)` |
+| `s` | any |
 | Return type | string |
 
 **Example**: `UpperCase($city)`

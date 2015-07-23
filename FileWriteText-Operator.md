@@ -3,8 +3,8 @@ The `FileWriteText` operator may be used to write the value of an [[expression|E
 | What | Type |
 |------|------|
 | Syntax | `FileWriteText(fileName, content)` |
-| fileName | string |
-| content | any |
+| `fileName` | string |
+| `content` | any |
 | Return Type | string |
 
 The `fileName` gives the file name of the file to write the `content` to. It will be resolved using the techniques described in [[Resolving File Names]].

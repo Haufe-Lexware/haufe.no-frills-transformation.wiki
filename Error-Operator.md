@@ -3,7 +3,7 @@ The `Error` operator can be used to deliberately cancel the transformation proce
 | What | Type |
 |------|------|
 | Syntax | `Error(message)` |
-| message | any |
+| `message` | any |
 | Return type | not applicable |
 
 Using the `Error` operator cancels the transformation process and outputs the given `message` as an ERROR to the current `<Logger>` instance.

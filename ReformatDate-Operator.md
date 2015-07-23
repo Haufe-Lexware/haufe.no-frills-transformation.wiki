@@ -3,9 +3,9 @@ The `ReformatDate` operator may be used to transform date strings from one forma
 | What | Type |
 |------|------|
 | Syntax | `ReformatDate(dateString, inputFormat, outputFormat)` |
-| dateString | string |
-| inputFormat | string |
-| outputFormat | string |
+| `dateString` | string |
+| `inputFormat` | string |
+| `outputFormat` | string |
 | Return type | string |
 
 The operator will parse the given `dateString` in the `inputFormat` and transform it to the `outputFormat`. If the `dateString` string cannot be parsed correctly, the transformation process will be cancelled with an appropriate error message.

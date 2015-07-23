@@ -3,7 +3,7 @@ Use the `FileTempName` to create a temporary file name, which may e.g. be used f
 | What | Type |
 |------|------|
 | Syntax | `FileTempName(forWhat)` |
-| forWhat | string |
+| `forWhat` | string |
 | Return type | string |
 
 For every different value of `forWhat` which is passed to the `FileTempName` operator, a temporary file name will be created; for every source record, a new temporary name will be created; if the same `forWhat` value is used in multiple calls to `FileTempName` for a single record, the same temporary name will be returned.

@@ -3,7 +3,7 @@ The `IsValidEmail` operator checks whether an email address (as a string) is a v
 | What | Type |
 |------|------|
 | Syntax | `IsValidEmail(email)` |
-| email | string |
+| `email` | string |
 | Return type | bool |
 
 The `IsValidEmail` operator returns `true` if the email address passed in `email` is a valid email address, in respect to the regular expression which lies behind this check.

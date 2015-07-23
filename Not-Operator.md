@@ -1,9 +1,9 @@
-Negates a boolean value. If passed a `true` value, will return `false`, and vice versa.
+Negates a boolean expression. If passed a `true` value, will return `false`, and vice versa.
 
 | What       | Type |
 | ----------- | -------- |
-| Syntax | `Not(param1)` |
-| Parameter 1 | bool |
+| Syntax | `Not(boolExpression)` |
+| `boolExpression` | bool |
 | Return type | bool |
 
 **Example**: `Not(IsEmpty($field))`, especially useful for filtering:

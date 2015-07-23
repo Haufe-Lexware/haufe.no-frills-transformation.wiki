@@ -3,7 +3,7 @@ The `IsValidUri` validates URIs and checks whether they are valid `https://` or 
 | What | Type |
 |------|------|
 | Syntax | `IsValidUri(uri)` |
-| uri | string |
+| `uri` | string |
 | Return type | bool |
 
 The operator tries to create a .NET `System.Uri` instance out of the provided `uri` string; if it succeeds, and the resulting scheme type is `UriSchemeHttp` or `UriSchemeHttps` (i.e., the URI starts with `http://` or `https://`), the operator will return `true`. In all other cases, it will return `false`.

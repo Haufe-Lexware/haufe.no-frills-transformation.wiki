@@ -3,9 +3,9 @@ The `TimeSpanDays` operator calculates the time span in full days between two da
 | What       | Type |
 | ----------- | -------- |
 | Syntax | `TimeSpanMonths(dateFrom, dateTo, format)` |
-| dateFrom | any |
-| dateTo | any |
-| format | string |
+| `dateFrom` | any |
+| `dateTo` | any |
+| `format` | string |
 | Return type | int |
 
 The opertaor tries to parse both `dateFrom` and `dateTo` using the `format` string; then it calculates the total amount of days between the both dates, rounding the result down.

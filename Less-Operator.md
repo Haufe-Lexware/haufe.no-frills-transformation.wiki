@@ -7,9 +7,9 @@ These two parameters behave differently depending on the parameters return types
 
 | What       | Type |
 | ----------- | -------- |
-| Syntax | `Less[Equal](param1, param2)` |
-| Parameter 1 | int, string |
-| Parameter 2 | int, string |
+| Syntax | `Less[Equal](a, b)` |
+| `a` | int, string |
+| `b` | int, string |
 | Return type | bool |
 
 **Examples**:

@@ -2,12 +2,14 @@ Lookups must be defined in the LookupMaps described in [[Config File Documentati
 
 | What       | Type |
 | ----------- | -------- |
-| Syntax | `[LookupName](param1, param2)`, `[LookupName]` is defined with the `name` (see [[Config File Documentation]]) |
-| Parameter 1 | string |
-| Parameter 2 | string |
+| Syntax | `[LookupName](key, $lookupField)`, `[LookupName]` is defined with the `name` of the `<LookupMap>` tag (see [[Config File Documentation]]) |
+| `key` | string |
+| `$lookupField` | Field Operator (`$[field name]`) |
 | Return type | string |
 
 If the `noFailOnMiss` attribute is not set to `true` in the configuration of the lookup map, a map "miss" will result in a cancelled processing by NFT. If `noFailOnMiss` is set to `true`, a lookup miss will yield an empty string as return value.
+
+If the `lookupField` is not present in the source of the lookup map, an error will be thrown and the transformation processed is cancelled.
 
 **Example**:
 ```xml

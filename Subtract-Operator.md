@@ -1,8 +1,8 @@
-Subtract operator. Subtracts param2 from param1 (param1-param2).
+Subtract operator. Subtracts `b` from `a` (`b - a`).
 
 | What       | Type |
 | ----------- | -------- |
-| Syntax | `Subtract(param1, param2)` |
-| Parameter 1 | int |
-| Parameter 2 | int |
+| Syntax | `Subtract(a, b)` |
+| `a` | int |
+| `b` | int |
 | Return type | int |

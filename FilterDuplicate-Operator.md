@@ -3,7 +3,7 @@ The `FilterDuplicate` operator can be leveraged to filter out duplicate expressi
 | What       | Type |
 | ----------- | -------- |
 | Syntax | `FilterDuplicate(expression)` |
-| expression | string |
+| `expression` | string |
 | Return type | bool |
 
 First, the `expression` is evaluated to a string; the operator keeps a map of "seen" values and compares the expression string with what it already knows.

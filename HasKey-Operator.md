@@ -3,8 +3,8 @@ Checks whether a lookup key is present in a lookup map with the given name. Retu
 | What       | Type |
 | ----------- | -------- |
 | Syntax | `HasKey(lookupName, key)` |
-| lookupName | string |
-| key | string |
+| `lookupName` | string |
+| `key` | string |
 | Return type | bool |
 
 **Example**: `If(HasKey("Status", $StatusId), Status($StatusId, $StatusText), "missing lookup")`

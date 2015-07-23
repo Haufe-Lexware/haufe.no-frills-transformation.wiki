@@ -2,9 +2,9 @@ Concatenates two strings.
 
 | What       | Type |
 | ----------- | -------- |
-| Syntax | `Concat(param1, param2)` |
-| Parameter 1 | string |
-| Parameter 2 | string |
+| Syntax | `Concat(a, b)` |
+| `a` | any |
+| `b` | any |
 | Return type | string |
 
 **Example**: `Concat($firstName, Concat(" ", $lastName))`

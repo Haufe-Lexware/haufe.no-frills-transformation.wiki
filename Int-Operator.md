@@ -4,8 +4,8 @@ to be used for calculations of sorts.
 
 | What       | Type |
 | ----------- | -------- |
-| Syntax | `Int(parameter)` |
-| parameter | string |
+| Syntax | `Int(s)` |
+| `s` | string |
 | Return type | int |
 
 **Example**: `Multiply(Int($wage), 10)`

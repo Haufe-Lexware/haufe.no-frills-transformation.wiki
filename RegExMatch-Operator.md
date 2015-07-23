@@ -3,8 +3,8 @@ Use the `RegExMatch` operator to validate an input string against an arbitrary r
 | What | Type |
 |------|------|
 | Syntax | `RegExMatch(regEx, text)` |
-| regEx | string |
-| text | any |
+| `regEx` | string |
+| `text` | any |
 | Return type | bool |
 
 The `regEx` is used to match the `text` against it. The `regEx` has to be correctly formatted as a regular expression; see the example below for an example (in terms of escaping etc.). If `text` matches against `regEx`, `RegExMatch` will return `true`, otherwise `false`.

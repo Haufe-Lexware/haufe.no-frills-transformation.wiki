@@ -2,8 +2,8 @@ Converts umlauts to plain characters (strings). Using operator configurations, t
 
 | What       | Type |
 | ----------- | -------- |
-| Syntax | `ConvertUmlaut(param1)` |
-| Parameter 1 | any |
+| Syntax | `ConvertUmlaut(a)` |
+| `a` | any |
 | Return type | string |
 
 **Example**: `ConvertUmlaut($lastName)`, will e.g. turn `Müller` into `Mueller`.
