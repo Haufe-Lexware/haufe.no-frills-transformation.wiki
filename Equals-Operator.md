@@ -3,8 +3,8 @@ Checks whether to strings are equal. Comes in two flavors, `Equals` and `EqualsI
 | What       | Type |
 | ----------- | -------- |
 | Syntax | `Equals[IgnoreCase](a, b)` |
-| a | any |
-| b | any |
+| `a` | any |
+| `b` | any |
 | Return type | bool |
 
 **Example**: `Equals($firstName, "Martin")`
@@ -31,4 +31,4 @@ By using the following XML code in the configuration file, the `Equals` operator
 </OperatorConfigs>
 ```
 
-This also applies to the infix `=` operator, which is why it may be useful to apply the this operator configuration.
+This also applies to the infix `=` operator, which is why it may be useful to apply this operator configuration.
