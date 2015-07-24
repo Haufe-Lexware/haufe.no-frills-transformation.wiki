@@ -16,6 +16,7 @@ Table of content:
 * [Source Filter Definition](#filter)
 * [Operator Configuration](#opconfig)
 * [Logging Configuration](#logging)
+* [ProgressTick Configuration](#tick)
 
 <a name="basic"/>
 ## Basic Configuration
@@ -486,3 +487,28 @@ though.
 <Logger type="nil" />
 ```
 The log level is not important in this case, as all logs are suppressed anyway. Same applies to the configuration: There is no configuration available.
+
+<a name="tick" />
+## Progress Tick Configuration
+
+As a default, NFT outputs a status message for every 1000 source records, stating `Processed <n> records`. The interval for which these messages (as INFO logs) occur can be tweaked using the following syntax:
+
+```xml
+<Transformation>
+  ...
+  <ProgressTick>[tickInterval]</ProgressTick>
+  ...
+</Transformation>
+```
+
+Use a negative value for `tickInterval` to complete turn off the progress ticks:
+
+```
+<ProgressTick>-1</ProgressTick>
+```
+
+Set a value which matches your input data and target speed, e.g. let NFT output a message every 25 records:
+
+```
+<ProgressTick>25</ProgressTick>
+```

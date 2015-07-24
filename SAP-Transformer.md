@@ -88,6 +88,21 @@ This means that the source record which is applied to the transformer will be re
 
 If there are no entries in the `RESULT_LIST` table, this will not return an error, but rather return empty strings. 
 
+### Tables in input structures
+
+Tables are also supported in input structures. In these cases, an explicit table index has to be given; a generic table handling mechanism as with `flatten` does not exist.
+
+**Example**:
+
+```xml
+<Parameter name="IS_IN-ID_LIST[0]-ID">$SAP_IN_ID</Parameter>
+<Parameter name="IS_IN-ID_LIST[1]-ID">$SAP_IN_ID_2</Parameter>
+```
+
+The SAP Transformer will automatically add two entries to the input table `ID_LIST` and set the fields `ID` in the corresponding records to the given expressions (`$SAP_IN_ID` and `$SAP_ID_IN_2`, respectively).
+
+**Note**: The table entries will be re-used. This will probably not pose a problem, as for each record the input parameters are overwritten. If you experience problems here (e.g. with `CHANGING` parameters), please file an issue with an example of where it goes wrong.
+
 ## Prerequisites
 
 See [[SAP Prerequisites]] and [[SAP Configuration File]].
