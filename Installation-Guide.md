@@ -53,7 +53,11 @@ This may change in the future if some plugins are rewritten using pure C#/.NET c
 <a name="sap"/>
 ### SAP Connectivity
 
-In order to be able to use the SAP connectivitiy plugins ([[SAP Reader]], [[SAP Transformer]]), you will need to add the .NET SAP Connectors 3.0 to the binary directory of NFT. See [[SAP Prerequisites]] for further information on this. 
+In order to be able to use the SAP connectivitiy plugins ([[SAP Reader]], [[SAP Transformer]]), you will need to add the .NET SAP Connectors 3.0 to the binary directory of NFT. See [[SAP Prerequisites]] for further information on this.
+
+In addition to this, you will also need the extra package with the SAP Plugin, `nft_x64_SAP_[date].zip` from the [releases](https://github.com/Haufe-Lexware/haufe.no-frills-transformation/releases) section.
+
+**Note**: The SAP plugin is only available for 64 Bit Windows systems. It will also only work with the 64 Bit NFT version (obviously).
 
 ### Salesforce Connectivity
 
