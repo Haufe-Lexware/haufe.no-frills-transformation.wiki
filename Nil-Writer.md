@@ -33,5 +33,5 @@ In order not to write any kind of output, use the following target configuration
 See also:
 
 * [[CSV Reader]]
-* [[Frequency Transform]]
+* [[Frequency Transformer]]
 
