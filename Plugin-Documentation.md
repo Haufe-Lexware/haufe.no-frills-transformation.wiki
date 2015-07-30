@@ -23,3 +23,7 @@ This page contains the links to the documentation of the plugins for no-frills-t
 	* [[SAP Configuration File]]
 * Inline plugin
 	* [[Inline Reader]]
+	* [[Nil Writer]]
+* Statistics Plugin
+	* [[Frequency Transformer]]
+
