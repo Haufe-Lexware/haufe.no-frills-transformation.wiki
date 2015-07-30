@@ -2,7 +2,7 @@
 
 Using the Frequency Transform from the [[statistics plugin|Plugin Documentation]], you can calculate value frequencies for arbitrary expressions (parameters).
 
-In contrast to e.g. the [[SAP Transform]], this transform does not render any output fields, but rather outputs the results into an additional CSV file.
+In contrast to e.g. the [[SAP Transformer]], this transform does not render any output fields, but rather outputs the results into an additional CSV file.
 
 In order to define a frequency transforma, define it as follows:
 
