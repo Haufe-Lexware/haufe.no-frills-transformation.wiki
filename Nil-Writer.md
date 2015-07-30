@@ -1,6 +1,6 @@
 # Redirecting output to `nil` (no operation)
 
-For certain things, it may be useful to not write any output; this is especially the case when using the [[statistics plugin|Plugin Documentation]], e.g. the [[frequence counter|Frequency Transform]].
+For certain things, it may be useful to not write any output; this is especially the case when using the [[statistics plugin|Plugin Documentation]], e.g. the [[frequence counter|Frequency Transformer]].
 
 In order not to write any kind of output, use the following target configuration:
 
