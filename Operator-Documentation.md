@@ -84,6 +84,7 @@
 | [[IsValidEmail Operator]] | Checks for email address validity. |
 | [[IsValidUri Operator]] | Checks for valid URIs (Salesforce). |
 | [[RegExMatch Operator]] | Checks a value against a regular expression |
+| [[RegExCapture Operator]] | Captures a value from a regular expression |
 
 ## Misc Operators
 
