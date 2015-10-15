@@ -12,26 +12,38 @@ These settings are stored in a separate XML file in the following format:
   <SuccessFileName>[full path to success log]</SuccessFileName>
   <ErrorFileName>[full path to error log]</ErrorFileName>
   <SfdcUsername>[Salesforce user name]</SfdcUsername>
+  <SfdcPassword>[Salesforce Password + Token]</SfdcPassword>
   <SfdcEncryptedPassword>[encrypted password</SfdcEncryptedPassword>
   <SfdcEndPoint>[Salesforce endpoint]</SfdcEndPoint>
   <LoadBatchSize>[batch size]</LoadBatchSize>
   <KeepTempFiles>[true|false]</KeepTempFiles>
   <FailOnErrors>[true|false]</FailOnErrors>
+  <FailOnFirstError>[true|false]</FailOnFirstError>
+  <Timezone>[Timezone]</Timezone>
+  <UseBulkApi>[true|false]</UseBulkApi>
+  <BulkApiSerialMode>[true|false]</BulkApiSerialMode>
+  <BulkApiZipContent>[true|false]</BulkApiZipContent>
 </SfdcConfig>
 ```
 
 | Setting | Description |
 |---------|-------------|
-| `DataLoaderDir` | The path to the Salesforce Data Loader, e.g. `C:\Program Files (x86)\salesforce.com\Data Loader` |
-| `LogFileDir` | The path under which the Data Loader stores its logs. |
+| `DataLoaderDir` | **DataLoader only**: The path to the Salesforce Data Loader, e.g. `C:\Program Files (x86)\salesforce.com\Data Loader` |
+| `LogFileDir` | **DataLoader only**: The path under which the Data Loader stores its logs. |
 | `SuccessFileName` | The name of the CSV log file into which successful write operations are stored (such as `insert`, `upsert`, `update` or `delete). |
 | `ErrorFileName` | The name of the CSV log file into which errored write operations are stored. |
 | `SfdcUsername` | The user name of the user to use for interacting with Salesforce. This user needs to have API access enabled. |
-| `SfdcEncryptedPassword` | The encrypted password, including the security token, for accessing Salesforce. See [below](#encryptedpassword). |
+| `SfdcPassword` | **.Net only**: The non-encrypted password, including the security token, for accessing Salesforce. This is what you normally would enter directly enter into the Data Loader. This tag only applies to the .Net Salesforce Plugin ([[Salesforce.Net Reader]] and [[Salesforce.Net Writer]]). |
+| `SfdcEncryptedPassword` | The encrypted password, including the security token, for accessing Salesforce. See [below](#encryptedpassword). Applies to DataLoader plugins ([[Salesforce Reader]] and [[Salesforce Writer]], not to the .Net plugins. |
 | `SfdcEndPoint` | The Salesforce endpoint to talk to. Usually `https://login.salesforce.com` for production Orgs, or `https://test.salesforce.com` for sandboxes. |
 | `LoadBatchSize` | The batch size of Salesforce write operations. Defaults to `200`. The total request size must stay below 50 MB, so lowering this may be indicated at times. |
-| `KeepTempFiles` | Debugging setting for keeping the Data Loader configuration files after the fact. |
+| `KeepTempFiles` | **DataLoader only**: Debugging setting for keeping the Data Loader configuration files after the fact. |
 | `FailOnErrors` | Defaults to `true`. The error log of the Salesforce Write operation is checked for entries; if there are errored write operations, NFT will exit with an error code. If set to `false`, errored operations will be ignored. |
+| `FailOnFirstError` | **.Net Only**: Set this to `true` in order to make NFT abort the processing after the very first error has been detected (disregarding the operation). This only applies to the .Net plugin ([[Salesforce.Net Writer]]). Please note that there may still be multiple errors being output, as the entire batch is always processed. |
+| `Timezone` | The timezone date and time values are passed on into. |
+| `UseBulkApi` | **DataLoader only**: Whether or not to use the SFDC Bulk API or not. |
+| `BulkApiSerialMode` | **DataLoader only**: Whether or not to use the Bulk API serial mode (process batches one after the other). This may be useful if you encounter race conditions during the parallel processing of the records you did not experience without the Bulk API mode |
+| `BulkApiZipContent` | **DataLoader only**: Set to `true` when trying to upload Attachments using the Bulk API (and tell me if it works). |
 
 **Example**:
 ```xml
@@ -87,6 +99,8 @@ Instead of constantly overwriting the success and error logs (which can be fatal
 <a name="encryptedpassword" />
 ### Salesforce Data Loader User Prerequisites
 
+**Note**: This is only necessary for the DataLoader plugin; it does not apply to the .Net plugin, there you need to supply the non-encrypted password + token as the `SfdcPassword` tag.
+
 The user profile used for interacting with Salesforce via the Data Loader must fulfill the following requirements:
 
 * The user has to be API enabled (user setting)
@@ -110,12 +124,16 @@ The resulting hex string is the string to insert into the above `SfdcEncryptedPa
 
 For some Salesforce setting, the Plugin reacts to specific command line parameters of NFT (see also [[Config File Documentation|Config File Documentation#parameters). By setting these parameters, some configuration settings can be overridden:
 
-* `sfdcloadbatchsize=<batch size>`: Use this parameter to override the `LoadBatchSize` for specific entities. Useful e.g. for lowering the batch size for Attachments (which tend to be bigger and thus may break the 50 MB boundary per batch).
+* `sfdcloadbatchsize=<batch size>`: Use this parameter to override the `LoadBatchSize` for specific entities. Useful e.g. for lowering the batch size for Attachments (which tend to be bigger and thus may break the 50 MB boundary per batch). In combination with `usebulkapi=true`, it may be useful to set this to something bigger than 200; for the Bulk API mode, the maximum value is `10000`. Please note that the 50 MB size limit also applies to the Bulk API mode.
 * `sfdcfailonerrors=<true|false>`: Use this parameter to override the default setting of failing on write errors.
 * `sfdckeeptempfiles=<true|false>`: Useful when debugging a specific transformation which fails on the Data Loader bits.
+* `usebulkapi=<true|false>`: Use this parameter if you want to use the Bulk API for a specific command line (and not generally)
+* `bulkapiserialmode=<true|false>`: Use this parameter (in combination with `usebulkapi=true`) to switch on the Bulk API Serial mode for a specific command line
+* `bulkapizipcontent=<true|false>`: Use this parameter (in combination with `usebulkapi=true`) to turn on the Bulk API ZIP content mode for a specific command line
 
 **Example:**
 
 ```
 C:\Temp> NoFrillsTransformation.exe sfdc_load.xml sfdcloadbatchsize=10
+C:\Temp> NoFrillsTransformation.exe sfdc_load2.xml usebulkapi=true bulkapiserialmode=true sfdcloadbatchsize=5000
 ```
