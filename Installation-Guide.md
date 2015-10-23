@@ -26,6 +26,9 @@ Out of the box, the following matrix shows which plugins support which platforms
 | [[XML Writer]] | X | X |
 | [[Salesforce Reader]] | X | X |
 | [[Salesforce Writer]] | X | X |
+| [[Salesforce.Net Reader]] | X | X |
+| [[Salesforce.Net Writer]] | X | X |
+| [[Salesforce.Net Transform]] | X | X |
 | [[SQLite Reader]] | - | X |
 | [[MySql Reader]] | - | X |
 | [[SQL Server Reader]] | - | X |
@@ -61,8 +64,14 @@ In addition to this, you will also need the extra package with the SAP Plugin, `
 
 ### Salesforce Connectivity
 
-In order to be able to extract data from and load data into Salesforce, you will need to install the Salesforce Data Loader utility. NFT leverages the batch interface of this tool to communicate with Salesforce. Nonetheless, NFT makes using the Data Loader a lot easier.
+In order to be able to extract data from and load data into Salesforce using the non-managed plugin, you will need to install the Salesforce Data Loader utility. NFT leverages the batch interface of this tool to communicate with Salesforce. Nonetheless, NFT makes using the Data Loader a lot easier.
 
 Please download and install the Data Loader according to the following instructions:
 
 https://success.salesforce.com/answers?id=90630000000grOhAAI
+
+**Note**: If you use the managed plugin ([[Salesforce.Net Reader]], [[Salesforce.Net Writer]], [[Salesforce.Net Transformer]]), you will **not** need the SFDC DataLoader. The plugin manages the communication with Salesforce by itself. The drawback (currently) of the managed plugin is only that it does not support the Bulk API of Salesforce, which is supported very well by the DataLoader.
+
+On the other hand, it supports base64 file parameters, which is not the case with the DataLoader.
+
+Generally, the .Net managed plugin is recommended, but for certain cases, you will have to fallback to the DataLoader.
