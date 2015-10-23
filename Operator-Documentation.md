@@ -92,8 +92,10 @@
 |----------|-------------|
 | [[Error Operator]] | Cancels the transformation process and throw a specific error message |
 | [[If Operator]] | Evaluates first argument, returns second if true, otherwise third |
+| [[Random Operator]] | Returns a random number between 0 and (not including) a given number |
 | [[ReformatDate Operator]] | Reformats a date or date/time string from one format to another. |
 | [[SourceRowNum Operator]] | Returns the source row number. |
 | [[TargetRowNum Operator]] | Returns the target row number. |
 | [[TimeSpanMonths Operator]] | Calculates the number of full months between two date strings. |
 | [[TimeSpanDays Operator]] | Calculates the number of full days between two date strings. |
+| [[TransformHasResult Operator]] | Returns `true` if a transformation returned results. |

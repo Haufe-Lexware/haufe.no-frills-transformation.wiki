@@ -10,6 +10,7 @@ This page contains the links to the documentation of the plugins for no-frills-t
 	* [[Salesforce Writer]] (leveraging DataLoader, Windows only)
 	* [[Salesforce.Net Reader]] (managed .NET implementation, also runs on Linux/Mac OS X)
 	* [[Salesforce.Net Writer]] (managed .NET implementation, also runs on Linux/Mac OS X)
+	* [[Salesforce.Net Transformer]] (managed .NET implementation, also runs on Linux/Mac OS X)
 	* [[Salesforce Configuration File]]
 * ADO.NET Plugin
 	* [[SQLite Reader]]
