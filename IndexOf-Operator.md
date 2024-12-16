@@ -1,5 +1,12 @@
 Returns the index of a substring. Much like the `IndexOf` method of a string.
 
+| What       | Type |
+| ----------- | -------- |
+| Syntax | `IndexOf(a, b)` |
+| `a` | string |
+| `b` | string |
+| Return type | int |
+
 ### Example
 
 ```
