@@ -23,11 +23,11 @@ The `=` can be made to behave as the `EqualsIgnoreCase` operator generally by us
 
 ## Operator Configuration
 
-By using the following XML code in the configuration file, the `Equals` operator may be generally made behave as the `EqualsIgnoreCase` operator:
+By using the following XML code in the configuration file, the `Equals` operator may be generally made behave as the `EqualsIgnoreCase` operator; additionally, it can be specified to ignore differences in CR/LF behavior, i.e. return `true` if the only difference is in CR+LF vs. LF (Windows vs. Linux):
 
 ```xml
 <OperatorConfigs>
-  <OperatorConfig name="Equals">ignorecase</OperatorConfig>
+  <OperatorConfig name="Equals">ignorecase,ignorecrlf</OperatorConfig>
 </OperatorConfigs>
 ```
 
