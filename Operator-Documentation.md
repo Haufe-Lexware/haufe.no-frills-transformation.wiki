@@ -1,23 +1,26 @@
 ## String Operators
 
-| Operator | Description |
+
+
+| Operator | Description | 
 |----------|-------------|
-| [Concat Operator](Concat Operator) | Concatenates two strings. |
+| [[Concat Operator]] | Concatenates two strings. |
 | [[Contains Operator]] | Checks for existance of a substring in a string |
-| [[ContainsIgnoreCase Operator|Contains Operator]] | See above. |
+| [[ContainsIgnoreCase Operator\|Contains Operator]] | See above. |
 | [[ConvertUmlaut Operator]] | Converts Umlauts as ä, ö, ü to ae, oe, ue. |
 | [[EndsWith Operator]] | Checks whether a string ends with an other string |
 | [[Equals Operator]] | Checks for string equality |
-| [[EqualsIgnoreCase Operator|Equals Operator]] | Checks for string equality, ignoring casing |
+| [[EqualsIgnoreCase Operator\|Equals Operator]] | Checks for string equality, ignoring casing |
 | [[Greater Operator]] | Returns true if first parameter is greater than second |
-| [[GreaterEqual Operator|Greater Operator]] | Returns true if first parameter is greater or equal to the second |
+| [[GreaterEqual Operator\|Greater Operator]] | Returns true if first parameter is greater or equal to the second |
+| [[IndexOf Operator]] | Returns the index of a substring. |
 | [[IsEmpty Operator]] | Returns true if the input parameter is empty |
 | [[Length Operator]] | Returns the length (as int) of the input string |
 | [[Less Operator]] | Returns true if first parameter is less than second |
-| [[LessEqual Operator|Less Operator]] | Returns true if first parameter is less or equal to the second |
+| [[LessEqual Operator\|Less Operator]] | Returns true if first parameter is less or equal to the second |
 | [[LowerCase Operator]] | Converts a string to all lower case |
-| [[PadLeft Operator|Pad Operators]] | Pads an input string to the left |
-| [[PadRight Operator|Pad Operators]] | Pads an input string to the right |
+| [[PadLeft Operator\|Pad Operators]] | Pads an input string to the left |
+| [[PadRight Operator\|Pad Operators]] | Pads an input string to the right |
 | [[Replace Operator]] | Replaces a string within an input string with another |
 | [[StartsWith Operator]] | Returns true if the first parameter string starts with the second |
 | [[Trim Operator]] | Trims the input string from blanks and white space |
@@ -38,10 +41,10 @@
 | [[Divide Operator]] | Divides two integer expressions |
 | [[Equals Operator]] | Checks for equality |
 | [[Greater Operator]] | Returns true if first parameter is greater than second |
-| [[GreaterEqual Operator|Greater Operator]] | Returns true if first parameter is greater or equal to the second |
+| [[GreaterEqual Operator\|Greater Operator]] | Returns true if first parameter is greater or equal to the second |
 | [[Int Operator]] | Tries to convert a string to an integer |
 | [[Less Operator]] | Returns true if first parameter is less than second |
-| [[LessEqual Operator|Less Operator]] | Returns true if first parameter is less or equal to the second |
+| [[LessEqual Operator\|Less Operator]] | Returns true if first parameter is less or equal to the second |
 | [[Modulo Operator]] | Divides first with second parameter and returns the remainder |
 | [[Multiply Operator]] | Multiplies two integer expressions |
 | [[Subtract Operator]] | Subtracts the second from the first integer expression |
