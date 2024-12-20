@@ -2,7 +2,7 @@
 
 | Operator | Description |
 |----------|-------------|
-| [Concat Operator] | Concatenates two strings. |
+| [[Concat Operator]] | Concatenates two strings. |
 | [[Contains Operator]] | Checks for existance of a substring in a string |
 | [[ContainsIgnoreCase Operator|Contains Operator]] | See above. |
 | [[ConvertUmlaut Operator]] | Converts Umlauts as ä, ö, ü to ae, oe, ue. |
