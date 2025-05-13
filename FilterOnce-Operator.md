@@ -8,7 +8,7 @@ The `FilterOnce` operator can be leveraged to filter out unique expressions from
 
 First, the `expression` is evaluated to a string; the operator keeps a map of "seen" values and compares the expression string with what it already knows.
 
-* Case a) The operator has not yet seen the value: In this case, `FilterDuplicate` returns `true`, and stores the value for future reference
+* Case a) The operator has not yet seen the value: In this case, `FilterOnce` returns `true`, and stores the value for future reference
 * Case b) The operator has already seen the value. The operator returns `false`.
 
 The `FilterOnce` operator should only be used inside a `<SourceFilter>` tag (see [[Config File Documentation]]).
