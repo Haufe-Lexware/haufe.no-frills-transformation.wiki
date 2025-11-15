@@ -18,8 +18,13 @@ This page contains the links to the documentation of the plugins for no-frills-t
 	* [[Oracle Reader]]
 	* [[Oracle Writer]]
 	* [[SQL Server Reader]]
+	* [[SQL Server Update Writer]]
+	* [[SQL Server Insert Writer]]
 * XML Plugin
 	* [[XML Writer]]
+* JSON Plugin
+	* [[JSON Reader]]
+	* [[JSON Writer]]
 * SAP Plugin
 	* [[SAP Reader]]
 	* [[SAP Transformer]]
@@ -29,4 +34,5 @@ This page contains the links to the documentation of the plugins for no-frills-t
 	* [[Nil Writer]]
 * Statistics Plugin
 	* [[Frequency Transformer]]
-
+* SQL Plugin
+	* [[SQL Writer]]
