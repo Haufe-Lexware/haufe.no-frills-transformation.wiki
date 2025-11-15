@@ -22,6 +22,7 @@ The `config` attribute may contain configuration settings of the CSV Reader usin
 | `encoding` | `UTF-8` | The encoding to use for the CSV file; supported values are any valid encoding, like `UTF-8`, `UTF-16` or `ISO-8859-1`. |
 | `headers` | `true` | Pass `false` to prevent the CSV Writer from writing the field headers. If not set, this is overridden by the `append` parameter (see above) |
 | `utf8bom` | `true` | Determines whether the CSV Writer should output the UTF-8 Byte Order Mark or not. Only applies if `encoding` is `UTF-8`. |
+| `sort` | not set | Defines the sort order of the output; must be a list of output fields. **Note**: This makes the CSV writer to keep the entire output in memory, thus is not suitable for very large data sets. If `sort` is not set, the order will be the same as the source. |
 
 ## Example
 
