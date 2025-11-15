@@ -35,4 +35,4 @@ This page contains the links to the documentation of the plugins for no-frills-t
 * Statistics Plugin
 	* [[Frequency Transformer]]
 * SQL Plugin
-	* [[SQL Writer]]
+	* [[SQL Statement Insert Writer]]
