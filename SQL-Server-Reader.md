@@ -40,4 +40,4 @@ Server=§env§;Database=myDataBase-§env§;User Id=myUsername;Password=myPasswor
 
 ### Sample Connection Strings
 
-See https://www.connectionstrings.com/oracle/
+See https://www.connectionstrings.com/sql-server/
