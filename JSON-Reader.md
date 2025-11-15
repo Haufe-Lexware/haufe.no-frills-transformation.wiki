@@ -1,4 +1,4 @@
-# JSON Reader
+## Flatten JSON Files into Fields
 
 The JSON Reader plugin enables reading JSON files as data sources in No Frills Transformation. It automatically **flattens nested JSON** structures into tabular records with dot-notation field names.
 
