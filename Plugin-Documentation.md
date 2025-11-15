@@ -20,6 +20,8 @@ This page contains the links to the documentation of the plugins for no-frills-t
 	* [[SQL Server Reader]]
 	* [[SQL Server Update Writer]]
 	* [[SQL Server Insert Writer]]
+	* [[PostgreSQL Reader]]
+	* [[PostgreSQL Update Writer]]
 * XML Plugin
 	* [[XML Writer]]
 * JSON Plugin
@@ -36,3 +38,6 @@ This page contains the links to the documentation of the plugins for no-frills-t
 	* [[Frequency Transformer]]
 * SQL Plugin
 	* [[SQL Statement Insert Writer]]
+* Acumatica Database Templates Plugin
+	* [[Acumatica Reader]]
+	* [[Acumatica Writer]]
