@@ -102,3 +102,13 @@
 | [[TimeSpanMonths Operator]] | Calculates the number of full months between two date strings. |
 | [[TimeSpanDays Operator]] | Calculates the number of full days between two date strings. |
 | [[TransformHasResult Operator]] | Returns `true` if a transformation returned results. |
+
+## Acumatica Operators
+
+| Operator | Description |
+|----------|-------------|
+| [[AcuBool Operator]] | Maps any type of value to either `0` or `1` |
+| [[AcuDateTime Operator\|AcuDateTime Operators]] | Formats a datetime value in an Acumatica compatible way |
+| [[AcuDateTime2 Operator\|AcuDateTime Operators]] | Formats a datetime value in an Acumatica compatible way, without milliseconds |
+| [[AcuDateTimeNow Operator\|AcuDateTime Operators]] | Outputs the current datetime, in an Acumatica compatible way |
+| [[AcuMd5Hash Operator]] | Outputs a typical MD5 hash as Acumatica does it |
