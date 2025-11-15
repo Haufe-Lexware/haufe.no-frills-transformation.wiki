@@ -228,4 +228,4 @@ The output JSON is always formatted with indentation for readability:
 - [[JSON Reader]]
 - [[CSV Writer]]
 - [[XML Writer]]
-- [[Field Mappings]]
+- [[Field Mappings\|Config-File-Documentation#mapping]]
