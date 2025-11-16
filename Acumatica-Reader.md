@@ -1,6 +1,8 @@
-# Acumatica Reader
+# Read content from an Acumatica template/snapshot XML file
 
 The Acumatica Reader plugin enables reading Acumatica XML export files as data sources in No Frills Transformation. It reads the proprietary XML format used by Acumatica ERP for table data export.
+
+It can be used for database template manipulation, or to further work with data from Acumatica snapshots.
 
 ## URI Format
 
