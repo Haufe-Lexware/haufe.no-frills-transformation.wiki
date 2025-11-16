@@ -112,3 +112,5 @@
 | [[AcuDateTime2 Operator\|AcuDateTime Operators]] | Formats a datetime value in an Acumatica compatible way, without milliseconds |
 | [[AcuDateTimeNow Operator\|AcuDateTime Operators]] | Outputs the current datetime, in an Acumatica compatible way |
 | [[AcuMd5Hash Operator]] | Outputs a typical MD5 hash as Acumatica does it |
+| [[AcuLocalizationMd5Hash Operator]] | Outputs a an MD5 hash for a string in the way Acumatica calculates it for localization strings (`Id` from `LocalizationValue`) |
+
