@@ -113,4 +113,4 @@
 | [[AcuDateTimeNow Operator\|AcuDateTime Operators]] | Outputs the current datetime, in an Acumatica compatible way |
 | [[AcuMd5Hash Operator]] | Outputs a typical MD5 hash as Acumatica does it |
 | [[AcuLocalizationMd5Hash Operator]] | Outputs a an MD5 hash for a string in the way Acumatica calculates it for localization strings (`Id` from `LocalizationValue`) |
-
+| [[AcuWikiReplace Operator]] | Replaces images and upload files in `WikiRevision` with the deduplicated values from a lookup map. Requires the LookupMap to have a field named `TargetName`. |
