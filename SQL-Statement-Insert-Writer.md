@@ -30,7 +30,7 @@ Whatever is stated in the `type` attributes will be passed on to the SQL engine 
 
 The names of the fields must match the output fields in the transformation definition. If fields cannot be mapped, the SQL Writer will insert `NULL` values as a default.
 
-**Note**: There is currently no support for creating e.g. `nullable` field definitions. This feature is mostly intended for mass inserting data into temporary tables for further processing within the SQL engine!
+**Note**: There is currently no support for creating e.g. `nullable` field definitions. This feature is mostly intended for mass inserting data into **temporary tables** for further processing within the SQL engine!
 
 ### Misc
 
