@@ -19,6 +19,7 @@ Table of content:
 * [ProgressTick Configuration](#tick)
 
 <a name="basic"/>
+
 ## Basic Configuration
 
 The most basic configuration file looks as follows:
@@ -78,6 +79,7 @@ If the path contains space characters, use the following notation: `param="@C:\M
 
 
 <a name="source"/>
+
 ## Source Definition
 
 There are two different tags that may be used for defining a data source for NFT:
@@ -142,6 +144,7 @@ This will find all files matching the `my_table_??.csv` search pattern and creat
 Wildcards can be used in both cases: Single source and multiple source.
 
 <a name="target"/>
+
 ## Target Definition
 
 Currently, only a single target for non-filtered output can be defined:
@@ -153,6 +156,7 @@ Currently, only a single target for non-filtered output can be defined:
 The logic behind the placeholders are the same as for the [Source tag](#source). What has to be passed in depends on the [[Plugin Configuration|Plugin Documentation]], so see there.
 
 <a name="filtertarget" />
+
 ## FilterTarget Definition
 
 Records which are [filtered out](#filter) can also be written to a separate target sink:
@@ -168,6 +172,7 @@ Records which are filtered out using the [`<SourceFilter>` tag](#filter) are wri
 See also [field mappings](#mapping).
 
 <a name="transformation"/>
+
 ## Source Transformation Definition
 
 A Source Transformation is defined as follows:
@@ -195,6 +200,7 @@ In contrast the the expressions used for the parameters, the `<Setting>` tags ar
 Using a transformation can be a very powerful tool; the [[SAP Transformer]] can for example be used to call an RFC with parameters from the data source, and pass on the result into the following [mapping](#mapping).
 
 <a name="sourcefields"/>
+
 ## Outputting Source Fields
 
 For convenience, NFT is able to output a text representation of a plain source-to-target mapping of the source data fields. Use the following tag to do this:
@@ -218,6 +224,7 @@ You can copy and paste the following configuration file snippet:
 Add this and run NFT with valid source and target definitions to receive a sample mapping.
 
 <a name="mapping"/>
+
 ## Mapping Definition
 
 The mapping of the output fields takes place inside the following XML structure:
@@ -306,6 +313,7 @@ Any other tags in the include configuration file are ignored, especially source 
 It is sometimes convenient to create include files for the most usual lookup maps, which sometimes tend to be used repeatedly for transformations.
 
 <a name="lookup"/>
+
 ## Lookup Maps Definition
 
 A lookup map can be read from an arbitrary [source](#source), which makes this a powerful way of mapping values from one domain to another.
@@ -328,6 +336,7 @@ The `<Source>` behaves exactly the same as the normal [data source tag](#source)
 See also: [[Lookup Operator]]
 
 <a name="custom"/>
+
 ## Custom Operators Definition
 
 A custom operator is defined in one of the following ways:
@@ -403,6 +412,7 @@ Please note the existence of the [[Error Operator]] which cancels the processing
 See also [[Using Custom Operators]].
 
 <a name="filter"/>
+
 ## Source Filters Definition
 
 Filters on the source data can be defined. If the filter conditions are not met, the source record is not processed, and NFT moves to the next records. Source filters are defined as follows:
