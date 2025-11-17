@@ -22,6 +22,7 @@ This page contains the links to the documentation of the plugins for no-frills-t
 	* [[SQL Server Insert Writer]]
 	* [[PostgreSQL Reader]]
 	* [[PostgreSQL Update Writer]]
+	* [[PostgreSQL Insert Writer]]
 * XML Plugin
 	* [[XML Writer]]
 * JSON Plugin
