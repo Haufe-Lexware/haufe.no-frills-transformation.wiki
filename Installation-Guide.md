@@ -1,5 +1,14 @@
 In order to install NFT, follow these steps:
 
+# THIS DOCUMENTATION IS OUTDATED
+
+Please clone the repository and compile it for best results.
+
+Prerequisites: .NET Core 8.0
+
+---
+
+
 ## On Windows
 
 ### Prerequisites (.NET 4.0)
