@@ -1,7 +1,8 @@
 ## Creating SQL Command Files for Creating and Filling Tables
 
 The plain SQL plugin can create SQL Server compatible SQL Command files for
-* Creating tables according to a table definition
+* Dropping the named table if it exists
+* Creating a table according to a table definition
 * Filling the table via `INSERT` statements
 
 This can be useful for various scenarios where it's needed to have SQL statements for portability instead of directly working with the database connection.
@@ -36,3 +37,4 @@ The names of the fields must match the output fields in the transformation defin
 
 * A `BEGIN`/`COMMIT` statement is automatically inserted every 1000 `INSERT` statement; this typically speeds up the inserting process
 * If you provide a parameter `sqltimestamp=true` when calling `nft`, the SQL Writer will insert an SQL comment with the current date time into the generated file
+* The generated SQL statements have been tested foremost with SQL Server, but should work on PostgreSQL or MySQL as well, depending on the provided field types
