@@ -49,6 +49,7 @@ See also:
 * [Field Mapping](#mapping)
 
 <a name="parameters"/>
+
 ## Using Command Line Parameters
 
 In almost any tag content or attribute, command line parameters may be used. Command line parameters are given with the `NoFrillsTransformation.exe` command line in the following form: `parameter=value`. Example:
@@ -60,10 +61,26 @@ C:\Temp> NoFrillsTransformation.exe my_transform.xml source=this_file.csv
 Inside the configuration file, the parameter can be referenced using the `§parameter§` notation, for the above example `§source§`; an example for a source tag making use of a parameter can look as follows:
 
 ```xml
-<Source config="delim=';'">file://..\..\input\§source§</Source>
+<Source config="delim=';'">file://../../input/§source§</Source>
 ```
 
 The content of the parameter is replaced into the source URL in this case. The replacement of the parameters takes place very early in the process, so that it's safe to use parameters as part of file references, as in this case.
+
+#### More use cases of parameters
+
+You can also use parameters anywhere in expressions; as an example, you might provide a field expression like the following:
+
+```xml
+<Field name="§fieldname§">$§fieldname§</Field>
+```
+
+In this example, both the field name is parameterized to the content of the `fieldname` parameter, and also the mapping is parameterized. Given e.g. the command line parameter `fieldname=FirstName`, the field definition would end up being interpreted as follows:
+
+```xml
+<Field name="FirstName">$FirstName</Field>
+```
+
+This will enable you to create parametrizable and very flexible transformation configurations.
 
 ### Reading Parameters from files
 
@@ -261,6 +278,26 @@ This simple transformation outputs three fields from two source fields (`$FirstN
 
 This will produce a 1:1 copy of the input source.
 
+### Overwriting source field definitions
+
+In case the `appendSource="true"` attribute is provided, and there is an additional `<Field>` definition with the identical field name, the explicit definition in the `<Field>` tag **will take precedence**.
+
+**Use Case**: Writing very shorthand transformation scripts replacing fields from the source data.
+
+**Example:**
+
+```xml
+<Transformation>
+  <!-- Id;FirstName;LastName;ExternalID;EMail -->
+  <Source config="delim=';'">file://source.csv</Source>
+  <Target config="delim=';'">file://target.csv</Target>
+
+  <Fields appendSource="true">
+    <Field name="ExternalID">"__external_" + $ExternalID</Field>
+  </Field>
+</Transformation>
+```
+
 ### FilterField mappings
 
 Equivalent to the `<Fields>` tag, there can exist a `<FilterFields>` tag which gives the field mappings for the [`FilterTarget` definition](#filtertarget):
@@ -290,6 +327,7 @@ See also:
 * [[FilterLogLastMessage Operator]]
 
 <a name="include"/>
+
 ## Include Files
 
 For recurring [lookup maps](#lookup) and [custom operators](#custom), it is useful to create include files. Any valid configuration file (according to the XSD) can be used as an include file:
@@ -432,6 +470,7 @@ The `filter expression` must follow the usual [[Expression Syntax]] and may cont
 There exist special filter operators which may be useful for handling specific situations, like filtering for duplicates ([[FilterDuplicate Operator]]) or just finding keys once ([[FilterOnce Operator]]).
 
 <a name="opconfig"/>
+
 ## Operator Configuration
 
 Some operators support configuring (e.g., the [[FileWriteText Operator]]). The format of the configuration depends on the operator, and is treated as any string.
@@ -453,6 +492,7 @@ Some operators support configuring (e.g., the [[FileWriteText Operator]]). The f
 The string in the `<OperatorConfig>` text is passed to the operator for configuration. What the string actually means is defined by the operator; in this case, the `FileWriteText` operator expects an encoding as configuration string and will use this encoding for writing the text file.
 
 <a name="logging"/>
+
 ## Logging Configuration
 
 The syntax for the logging tag is as follows:
@@ -499,6 +539,7 @@ though.
 The log level is not important in this case, as all logs are suppressed anyway. Same applies to the configuration: There is no configuration available.
 
 <a name="tick" />
+
 ## Progress Tick Configuration
 
 As a default, NFT outputs a status message for every 1000 source records, stating `Processed <n> records`. The interval for which these messages (as INFO logs) occur can be tweaked using the following syntax:
