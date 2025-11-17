@@ -131,7 +131,7 @@ Returns an empty string if the input is null, empty, or whitespace.
 - The "T" separator in ISO 8601 format is replaced with a space
 - This is the preferred operator when the target Acumatica field is defined as `DateTime` without fractional seconds
 
-# acudatetimenow Operator
+# acudatetimenow
 
 Returns the current date and time in Acumatica-compatible format.
 
