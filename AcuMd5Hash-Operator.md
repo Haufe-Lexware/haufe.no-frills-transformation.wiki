@@ -68,5 +68,5 @@ Returns a 32-character uppercase hexadecimal string representing the MD5 hash of
 
 ## See Also
 
-- [[AcuLocalizationMD5hash Operator]] - MD5 hashing for Acumatica localization
+- [[AcuLocalizationMD5Hash Operator]] - MD5 hashing for Acumatica localization
 - [[Concat Operator]] - Combine strings before hashing
