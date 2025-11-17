@@ -126,6 +126,6 @@ The operator matches filenames containing:
 
 ## See Also
 
-- [[Lookup Maps]]
+- [[Lookup Maps\|Config File Documentation#lookup-maps-definition]]
 - [[Replace Operator]]
 - [[Acumatica Writer]]
