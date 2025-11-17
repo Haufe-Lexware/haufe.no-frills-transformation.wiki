@@ -44,6 +44,7 @@ The number of parameters of an operator is (currently) a fixed number which is d
 | Lookup a key in a lookup table, if present | `If(HasKey("MyLookup", $Key), MyLookup($Key, $Value), "<undefined>")` |
 
 <a name="fields" />
+
 ## The Field operator `$`
 
 The field operator `$` refers to a field in the source data. After the `$` sign, the field **name** has to be passed.
@@ -66,6 +67,7 @@ If the field operator cannot find the source field, it will throw an error and t
 The return type of the Field operator is always `string`. If you need this to be interpreted as an integer, use the [[Int Operator]].
 
 <a name="strings" />
+
 ## Using String literals
 
 Any string contained within double quotes `""` will be treated as a string literal. A string literal is encapsulated in the evaluator as an operator without parameters which returns a `string` type with the value passed within the double quotes.
@@ -80,6 +82,7 @@ Any string contained within double quotes `""` will be treated as a string liter
 As in the example, string literals can be used anywhere a string type is needed, be it as parameter values or return values for strings. In the first example, the field `bogus` is simply mapped to the static string `This is a fixed string`.
 
 <a name="ints" />
+
 ## Using Integer literals
 
 Integer literals can be written intuitively into an expression, wherever an `int` type is needed. Normal use cases for this include specific parameter values for string manipulation operators such as the [[Substring|Substring Operator]] or [[PadLeft Operator]].
@@ -91,6 +94,7 @@ On most cases where a string expression return type is needed, an expression ren
 An integer literal is encapsulated in the evaluator as an operator without operators which returns an `int` type with the value passed on.
 
 <a name="operators" />
+
 ## Using operators
 
 An **operator** has input parameters and a return type.
@@ -98,14 +102,16 @@ An **operator** has input parameters and a return type.
 An extensive documentation on the available operators can be found under [[Operator Documentation]].
 
 <a name="custom" />
+
 ## Using custom operators
 
 Custom operators are treated in exactly the same way as normal operators are. For an extensive documentation of custom operators, see [[Using Custom Operators]].
 
 <a name="parameters" />
+
 ## Parameters
 
-For the sake of completeness, the parameter operator `%` is mentioned on this page. The parameter operator can only be used within custom operators for reference to the input parameter of a custom operator.
+For the sake of completeness, the custom operator parameter operator `%` is mentioned on this page. The parameter operator can only be used **within custom operators** for reference to the input parameter of a custom operator.
 
 See [[Using Custom Operators]] for more information.
 
