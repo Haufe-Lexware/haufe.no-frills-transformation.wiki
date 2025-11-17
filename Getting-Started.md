@@ -10,6 +10,7 @@ In order to get started with NFT, this page shows a couple of use cases for whic
 If you have suggestions for other use cases which could fit onto this page, please feel free to send me a note.
 
 <a name="csvsplit" />
+
 ## Splitting a CSV file into two
 
 ### Introduction
@@ -146,6 +147,7 @@ The logging is very verbose in this case. Setting the `Logger`'s `level` attribu
 Please **note** the info messages coming from the [[FilterLog Operator]]: `Revenue is missing` and `Revenue is negative`. In case you don't use the `FilterTarget` tag, adding additional information here can be useful.
 
 <a name="sfextract" />
+
 ## Extracting Data from Salesforce
 
 ### Prerequisites
@@ -201,6 +203,7 @@ This transformation will extract all Account records from the Salesforce Org/San
 **Caution**: If you have a lot of data, this can take a long time.
 
 <a name="sfload" />
+
 ## Loading Data into Salesforce
 
 ### Prerequisites
@@ -209,9 +212,27 @@ This transformation will extract all Account records from the Salesforce Org/San
 
 
 <a name="sqlextract" />
+
 ## Extracting Data from an SQL Server
 
 ### Prerequisites
 
+* SQL Server Connection String stored in a file, e.g. called `connectionstring.txt`
+* As an alternative, provide the connection string directly in the `Source` tag's `config` attribute
+
 ### Transformation Code
 
+Extracting data from an SQL Server is very straightforward:
+
+```xml
+<Transformation>
+  <Source config="@connectionstring.txt">sqlserver://SELECT * FROM Contacts</Source>
+  <Target config="delim=';' sort=LastName,FirstName">file://contacts.csv</Target>
+
+  <Fields appendSource="true" />
+</Transformation>
+```
+
+This will dump the content of the `Contacts` table into a CSV file called `contacts.csv`.
+
+See also: [[SQL Server Reader]]
